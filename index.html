@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vulto. Um metal que aceita qualquer forma</title>
+<meta name="description" content="Vulto é um metal que se desfaz em fragmentos e volta como outra coisa. Atravesse o registro de quem o encontrou e dê uma ordem a ele.">
+<meta name="claude:search" content="Vulto, experiência 3D interativa sobre um metal programável fictício. Milhares de fragmentos metálicos formam uma figura velada, um bloco, uma cadeira, uma mão, um coração, uma porta e um rosto, guiados pela rolagem. No fim, a pessoa escreve uma palavra e o metal a forma.">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="Vulto"><meta property="og:description" content="Um metal que aceita qualquer forma. Inclusive a sua."><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23060607' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23e3121b' d='M14 5h4v22h-4z'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="js/principal.js"></script>
+<script>setTimeout(function(){ if (!window.__ligou) { document.body.classList.remove('carregando'); document.body.classList.add('sem-3d', 'aberto'); } }, 12000);</script>
+</head>
+<body class="carregando">
+<a class="pular" href="#ordem">Ir direto para a ordem</a>
+
+<div id="entrada" role="dialog" aria-label="Entrada">
+  <i class="folha esq"></i><i class="folha dir"></i>
+  <div class="fenda" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <div class="escolha" hidden>
+    <button class="botao" id="com-som" type="button"><span>Entrar com som</span></button>
+    <button class="botao quieto" id="sem-som" type="button"><span>Entrar em silêncio</span></button>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="topo">
+  <a href="#salao" class="marca" aria-label="Vulto, voltar ao início"><svg viewBox="0 0 24.84 9" aria-hidden="true"><path d="M0 0v4.9L1.25 9h2.1L4.6 4.9V0H2.62L2.3 6.5 1.98 0zM5.06 0v9h4.6V0H7.62v6.7H7.1V0zM10.12 0v9h4.6V6.65h-2.15V0zM15.18 0v2.4h1.12V9h2.36V2.4h1.12V0zM20.24 0v9h4.6V0zm2.04 2.3h.52v4.4h-.52z"/></svg></a>
+  <button id="som" type="button" aria-pressed="false" aria-label="Ligar som" title="Som (tecla M)"><i></i><i></i><i></i><i></i><i></i></button>
+</header>
+
+<main>
+  <section id="salao" data-secao="salao"><div class="camada">
+    <h1 class="oculto">Vulto</h1>
+    <img class="poster" src="img/poster-salao.jpg" alt="Salão de concreto com a palavra Vulto suspensa e uma figura velada de metal sob um feixe vermelho" loading="lazy">
+    <div class="fala abre" data-p="-1,.42"><p class="frase">Um metal que aceita qualquer forma.<br>Inclusive a sua.</p><a class="botao" href="#ordem"><span>Dar uma ordem</span></a></div>
+    <p class="desca" data-p="-1,.18" aria-hidden="true"><i></i>Desça</p>
+  </div></section>
+
+  <section id="materias" data-secao="materias"><div class="camada">
+    <p class="fala gigante a" data-x="2.95,3.8"><b>A pedra</b><b>esperou</b><b>o cinzel.</b></p>
+    <p class="fala gigante b" data-x="3.95,4.8"><b>O ferro</b><b>esperou</b><b>o fogo.</b></p>
+    <p class="fala gigante c" data-x="4.95,5.8"><b>Este metal</b><b>não espera.</b></p>
+  </div></section>
+
+  <section id="grao" data-secao="grao"><div class="camada">
+    <h2 class="fala gigante d" data-x="6.25,7.85"><b>Um grão.</b></h2>
+    <div class="fala texto e" data-x="6.45,7.85"><p>Três gramas. Nenhuma peça móvel. Conhece a posição de todos os outros.</p><p>Sozinho, não faz nada. Nunca está sozinho.</p></div>
+  </div></section>
+
+  <section id="registro" data-secao="registro"><div class="camada">
+    <h2 class="oculto">Registro</h2>
+    <article class="fala dia d1" data-x="9.0,10.05"><h3>Dia 1</h3><p>Chegou como um bloco. Ninguém o cortou assim.</p></article>
+    <article class="fala dia d2" data-x="10.85,11.85"><h3>Dia 9</h3><p>Copiou a cadeira do vigia. Errou o tamanho.</p></article>
+    <article class="fala dia d3" data-x="12.65,13.65"><h3>Dia 40</h3><p>Copiou a mão que o tocou. Com a cicatriz.</p></article>
+    <article class="fala dia d4" data-x="14.45,15.55"><h3>Dia 41</h3><p>Depois, o que a mão escondia.</p></article>
+    <article class="fala dia d5" data-x="16.35,17.35"><h3>Dia 97</h3><p>Ficou de pé. Cobriu o rosto.</p></article>
+    <article class="fala dia d6" data-x="18.0,19.2"><h3>Dia 212</h3><p>Perguntamos o que ele era. Virou uma porta.</p></article>
+  </div></section>
+
+  <section id="rosto" data-secao="rosto"><div class="camada">
+    <h2 class="fala gigante f" data-x="20.75,22.95"><b>De olhos</b><b>fechados.</b></h2>
+    <p class="fala texto g" data-x="20.95,22.95">Por enquanto.</p>
+    <p class="fala segure" data-x="20.95,22.95"><i></i><span data-solto="Segure para romper" data-preso="Solte para refazer">Segure para romper</span></p>
+  </div></section>
+
+  <section id="depois" data-secao="depois"><div class="camada">
+    <p class="fala gigante h" data-x="23.55,24.35"><b>Nada será</b><b>fabricado.</b></p>
+    <p class="fala gigante i" data-x="24.45,25.25"><b>Nada será</b><b>consertado.</b></p>
+    <p class="fala gigante j" data-x="25.35,26.15"><b>Nada será</b><b>jogado fora.</b></p>
+    <p class="fala gigante k" data-x="26.2,26.95"><b>Será pedido.</b></p>
+  </div></section>
+
+  <section id="ordem" data-secao="ordem" tabindex="-1"><div class="camada">
+    <div class="fala fecho" data-x="27.35,99"><form id="pedido" autocomplete="off">
+      <label for="palavra">Dê uma ordem.</label>
+      <div class="linha"><input id="palavra" name="palavra" type="text" maxlength="10" placeholder="uma palavra" spellcheck="false" autocapitalize="characters" enterkeyhint="go"><button class="botao" type="submit"><span>Formar</span></button><button class="botao quieto" id="guardar" type="button" hidden><span>Guardar imagem</span></button></div>
+      <p id="resposta" role="status" aria-live="polite"></p>
+    </form>
+    <footer>Vulto é ficção. O metal, o registro e a instalação não existem. Ainda.</footer></div>
+  </div></section>
+</main>
+</body>
+</html>
