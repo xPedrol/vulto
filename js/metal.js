@@ -68,15 +68,20 @@ void metal(out vec3 P, out vec3 N){
   { vec3 v = g-uRaioO; float s = max(dot(v, uRaioD), 0.); float d = length(v-uRaioD*s); l = exp(-d*d/(uToque.x*uToque.x))*uToque.y; for (int i = 0; i < 4; i++) { float q = length(g-uRastro[i].xyz); l = max(l, exp(-q*q/(uToque.x*uToque.x*1.6))*uRastro[i].w); } }
   float onda = fract(uOnda), fx = mix((dot(gA, uEixoA)-uFaixa.x)/(uFaixa.y-uFaixa.x)+mancha*.12, (dot(gB, uEixoB)-uFaixa.z)/(uFaixa.w-uFaixa.z)+manchaB*.12, step(.5, m)); l = max(l, exp(-pow((fx-onda*2.2+.5)*16., 2.))*.13*step(.5, uOnda)*(1.-e));
   /* rompimento: segurar abre tudo a partir do ponto tocado */
-  float re = uRompe*(1.35+.5*h.w)-length(g-uRompeC)*.055-h.y*.28; re = smoothstep(0., .55, re); vec3 fo = normalize(g-uCentro+nn*.8);
-  c += re*(fo*(1.2+h.w*h.w*7.5)*uEstouro+fluxo(g*.35+h.xyz*.6, te*2.)*1.1*re); l = max(l*(1.-re), 0.);
+  float re = uRompe*(1.35+.35*h.w)-length(g-uRompeC)*.60/uEstouro-h.y*.26+mix(mancha, manchaB, step(.5, m))*.35*uRompe; re = smoothstep(0., .75, re); /* a direção sai da face inteira: com a normal de cada canto, a lasca estica */
+  vec3 nt = m < .5 ? cross(b0-a0, c0-a0) : cross(b1-a1, c1-a1); nt /= max(length(nt), 1e-9); vec3 rc = g-mix(uCentro, uCentroB, step(.5, m)), fo = normalize(vec3(rc.x, rc.y*.22, rc.z)+nt*.55+1e-5);
+  float miudo = 1.; if (re > 0.) { /* a figura se afrouxa no lugar; uma parte sobe em espiral pela luz */
+    float sobem = step(.64, h.z), ph = fract(h.x+uTempo*.045), volta = re*(.25+.5*h.y+sobem*ph*3.4+uTempo*.05), longe = (.02+.13*h.w+.9*pow(h.w, 7.))*uEstouro; miudo = mix(1., .50*mix(1., smoothstep(0., .10, ph)*smoothstep(1., .55, ph), sobem), re);
+    vec3 d = rc+fo*longe*re*1.3+vec3(0., (h.y-.4)*.30*uEstouro*re, 0.)+fluxo(g*.8, te*2.4)*.13*uEstouro*re; d.xz *= 1.+sobem*ph*(.5-ph)*re; d.y += sobem*ph*uEstouro*4.4*re*re;
+    d.xz = mat2(cos(volta), sin(volta), -sin(volta), cos(volta))*d.xz; c += d-rc; c.y = max(c.y, .05);
+    vec3 v = c-uLente.xyz; float k = smoothstep(uLente.w*1.3, uLente.w*.3, length(v))*re; vec3 pl = v-uRaioC*dot(v, uRaioC); c += normalize(pl+(h.xyz-.5)*.1)*k*uLente.w*1.2; } l = max(l*(1.-re), 0.);
   /* porta: o vão se abre de dentro para fora */
   if (uBuraco > 0.) { vec2 q = c.xy-uBuracoC.xy; q.y *= .62; float d = length(q), k = smoothstep(uBuraco+.5, uBuraco-.9, d+h.x*.8)*(1.-m); c.xy += normalize(q+.001)*k*(uBuraco-d+.9+h.y*1.6)*vec2(1., 1.2); c.z += k*(h.z-.35)*2.4; e = max(e, k); }
   float s = max(max(e, re), min(l*1.15, 1.)*.75);
   c += nn*l*(.10+.55*h.w)*uToque.z*(1.-e);
   /* corpo da lasca */
   vec3 A = mix(a0, a1, m)-mix(gA, gB, m), B = mix(b0, b1, m)-mix(gA, gB, m), C = mix(c0, c1, m)-mix(gA, gB, m); float k3 = max(e, re);
-  if (k3 > .001) { float tam = uLasca*(.34+.5*h.z+1.7*pow(h.w, 8.)); A = mix(A, normalize(A+1e-6)*tam, k3); B = mix(B, normalize(B+1e-6)*tam, k3); C = mix(C, normalize(C+1e-6)*tam, k3); }
+  if (k3 > .001) { float tam = miudo*uLasca*(.34+.5*h.z+1.7*pow(h.w, 8.)); A = mix(A, normalize(A+1e-6)*tam, k3); B = mix(B, normalize(B+1e-6)*tam, k3); C = mix(C, normalize(C+1e-6)*tam, k3); }
   vec3 fn = cross(B-A, C-A); float ar = length(fn); fn = ar > 1e-12 ? fn/ar : nn; if (dot(fn, nn) < 0. && k3 < .5) fn = -fn;
   float lado = sqrt(max(ar, 1e-12)), esp = s*lado*(.22+.75*h.x*h.x+.1);
   vec3 L = canto.x < .5 ? A : canto.x < 1.5 ? B : C; float fundo = canto.y; vec3 p = L*(1.-.22*fundo*s)-fn*esp*fundo;
@@ -131,16 +136,25 @@ export function criarMetal(N, texMetal, opc = {}) {
   return { mesh, U, mat, prof, N };
 }
 
-/* O grão em macro: malha comum, mesmo aço */
-export function criarGrao(p, tex) {
-  const g = new THREE.BufferGeometry(), ak = new Float32Array(p.nt * 6); for (let i = 0; i < p.nt * 3; i++) { ak[i * 2] = (p.ex[i] >>> 22 & 31) / 31; ak[i * 2 + 1] = (p.ex[i] >>> 27 & 31) / 31; }
-  g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(p.nrm, 3)); g.setAttribute('ak', new THREE.BufferAttribute(ak, 2));
-  const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: .35 }); const U = { uMetal: { value: tex } };
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 ak; varying vec2 vAk; varying vec3 vL, vNL;').replace('#include <begin_vertex>', 'vec3 transformed = position; vAk = ak; vL = position; vNL = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D uMetal; varying vec2 vAk; varying vec3 vL, vNL; vec3 tri(vec3 p, vec3 n){ vec3 w = pow(abs(n), vec3(6.)); w /= w.x+w.y+w.z; return texture2D(uMetal, p.zy).xyz*w.x+texture2D(uMetal, p.xz).xyz*w.y+texture2D(uMetal, p.xy).xyz*w.z; }`)
-      .replace('#include <color_fragment>', `vec3 tm = tri(vL*.16, vNL), tf = tri(vL*.61+.3, vNL); float cu = vAk.y*2.-1., ar = smoothstep(.12, .7, cu), fr = smoothstep(.1, .8, -cu); diffuseColor.rgb = mix(mix(vec3(.40, .405, .42), vec3(.60, .59, .58), tm.z), vec3(.86, .85, .83), ar*.75)*mix(1., .30, fr)*mix(1., .8, smoothstep(.6, .9, tf.z));`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(.13+.42*tm.z+.22*(tf.z-.5)-ar*.1+fr*.25, .10, .9);')
-      .replace('#include <normal_fragment_maps>', `{ vec3 T = normalize(cross(normal, abs(normal.y) < .95 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), Bt = cross(normal, T); vec2 d = (tm.xy-.5)*1.0+(tf.xy-.5)*.9; normal = normalize(normal+T*d.x+Bt*d.y); }`)
-      .replace('#include <aomap_fragment>', 'reflectedLight.indirectSpecular *= mix(vAk.x, 1., .08); reflectedLight.directSpecular *= mix(1., vAk.x, .6);'); };
-  const o = new THREE.Group(), corpo = new THREE.Mesh(g, m); o.add(corpo); const f = new THREE.Mesh(new THREE.BoxGeometry(.15, 1.42, .5), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, .22, .12), toneMapped: false })); f.position.set(0, .12, 0); o.add(f); corpo.receiveShadow = false; return { grupo: o, mat: m, fenda: f };
+const TRI = /* glsl */`vec3 tri(vec3 p, vec3 n, float e){ vec3 w = pow(abs(n), vec3(5.)); w /= w.x+w.y+w.z; p *= e; return texture2D(uMetal, p.zy).xyz*w.x+texture2D(uMetal, p.xz).xyz*w.y+texture2D(uMetal, p.xy).xyz*w.z; }`;
+
+/* Aço das peças mecânicas. "extra" entra depois da cor: pode mudar cor, rugosidade (rugo) e luz própria (brasa). "relevo" entra depois da normal. */
+export function matAco(tex, { escala = 1, claro = [.60, .59, .58], escuro = [.40, .405, .42], rug = 0, dados = '', extra = '', relevo = '', U = {} } = {}) {
+  const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: .35 }), un = { uMetal: { value: tex }, ...U }, v = a => 'vec3(' + a.map(x => x.toFixed(3)).join(',') + ')';
+  m.customProgramCacheKey = () => [escala, claro, escuro, rug, extra].join('|');   // sem isto o three reaproveita o mesmo programa para todas
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, un);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 ak; attribute float liga; varying vec2 vAk; varying vec3 vL, vNL; varying float vLiga;').replace('#include <begin_vertex>', 'vec3 transformed = position; vAk = ak; vL = position; vNL = normal; vLiga = liga;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uMetal; varying vec2 vAk; varying vec3 vL, vNL; varying float vLiga;\n' + TRI + '\n' + dados)
+      .replace('#include <color_fragment>', `vec3 tm = tri(vL, vNL, ${(escala * .7).toFixed(3)}), tf = tri(vL+.3, vNL, ${(escala * 2.7).toFixed(3)}); float cu = vAk.y*2.-1., ar = smoothstep(.12, .7, cu), fr = smoothstep(.1, .8, -cu), rugo = 0.; vec3 brasa = vec3(0.);
+        vec3 cor = mix(mix(${v(escuro)}, ${v(claro)}, tm.z), vec3(.86, .85, .83), ar*.75)*mix(1., .30, fr)*mix(1., .8, smoothstep(.6, .9, tf.z)); ${extra} diffuseColor.rgb = cor;`)
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = clamp(${(.15 + rug).toFixed(3)}+.40*tm.z+.22*(tf.z-.5)-ar*.1+fr*.25+rugo, .09, .9);`)
+      .replace('#include <normal_fragment_maps>', '{ vec3 T = normalize(cross(normal, abs(normal.y) < .95 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), Bt = cross(normal, T); vec2 d = (tm.xy-.5)*.8+(tf.xy-.5)*.7; normal = normalize(normal+T*d.x+Bt*d.y); }' + relevo)
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += brasa;')
+      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= vAk.x; reflectedLight.indirectSpecular *= mix(vAk.x, 1., .06); reflectedLight.directSpecular *= mix(1., vAk.x, .6);'); };
+  return m;
+}
+/* Peça exportada do Blender -> malha comum, com oclusão e curvatura por vértice */
+export function geometria(p, n = 0) {
+  const g = new THREE.BufferGeometry(), a = new Float32Array(p.nt * 6); for (let i = 0; i < p.nt * 3; i++) { a[i * 2] = (p.ex[i] >>> 22 & 31) / 31; a[i * 2 + 1] = (p.ex[i] >>> 27 & 31) / 31; }
+  g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(p.nrm, 3)); g.setAttribute('ak', new THREE.BufferAttribute(a, 2)); g.setAttribute('liga', n ? new THREE.InstancedBufferAttribute(new Float32Array(n), 1) : new THREE.BufferAttribute(new Float32Array(p.nt * 3), 1)); return g;
 }

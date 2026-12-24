@@ -15,7 +15,7 @@ Não há instalação nem compilação. Para publicar, basta copiar `index.html`
 ## Controles
 
 - Rolar move a câmera e o tempo da matéria. Voltar desfaz.
-- O cursor levanta as lascas. Segurar o botão (ou a barra de espaço, na seção do rosto) rompe a peça.
+- O cursor levanta as lascas. Segurar o botão (ou a barra de espaço, na seção do rosto) desmancha a peça a partir do ponto tocado; soltar remonta em uns quatro segundos.
 - `M` liga e desliga o som.
 
 ## Pastas
@@ -24,14 +24,19 @@ Não há instalação nem compilação. Para publicar, basta copiar `index.html`
 |---|---|
 | `js/principal.js` | laço, luzes, câmera, interação |
 | `js/roteiro.js` | percurso da câmera e passagens da matéria, em alturas de tela |
-| `js/metal.js` | fragmentos: cada um é um triângulo real da peça |
+| `js/metal.js` | fragmentos: cada um é um triângulo real da peça; e o aço das peças mecânicas |
+| `js/lasca.js` | a lasca que se abre: tampas, antena, ímãs, anéis, mapa |
 | `js/cenario.js` | salão, silo, reflexo do piso |
 | `js/pos.js` | feixe volumétrico, foco, brilho, cor final |
 | `js/som.js` | som sintetizado |
 | `js/palavra.js` | palavra digitada vira letra maciça |
 | `3d/` | código que esculpe as peças e assa a luz no Blender |
 
-Para refazer uma peça: `bash 3d/r.sh pecas.py mao` (o caminho do Blender está em `3d/r.sh`). `3d/previa` guarda os arquivos intermediários; o site não usa. Só `vulto4.blend` é necessário para reexportar a figura.
+Para refazer uma peça: `bash 3d/r.sh pecas.py mao` ou `bash 3d/r.sh lasca.py aro` (o caminho do Blender está em `3d/r.sh`). `3d/previa` guarda os arquivos intermediários; o site não usa. Só `vulto4.blend` é necessário para reexportar a figura.
+
+## A régua da rolagem
+
+Tudo em `js/roteiro.js` usa `x`, medido em alturas de tela. Em `x = 7` esse relógio para, e as próximas 8,8 telas (`DURA`, em `js/lasca.js`) correm dentro da lasca, na régua `u`. No HTML, os textos do percurso usam `data-x` e os de dentro da lasca usam `data-m`.
 
 ## Opções na URL
 
