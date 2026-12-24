@@ -10,7 +10,7 @@ node servidor.mjs
 
 Depois, `http://localhost:5191`. Precisa ser por HTTP: aberto direto do disco (`file://`), o navegador bloqueia os módulos.
 
-Não há instalação nem compilação. Para publicar, basta copiar `index.html`, `css`, `js`, `img`, `fontes`, `modelos` e `vendor` para qualquer hospedagem de arquivos. Em `index.html`, troque o `og:image` pela URL completa.
+Não há instalação nem compilação. Para publicar, basta copiar `index.html`, `css`, `js`, `img`, `fontes`, `modelos` e `vendor` para qualquer hospedagem de arquivos. O site está no GitHub Pages, em https://xpedrol.github.io/vulto/, e atualiza a cada envio para a `main`. Se mudar de endereço, troque `og:url` e `og:image` em `index.html`.
 
 ## Controles
 
