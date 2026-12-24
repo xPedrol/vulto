@@ -16,7 +16,7 @@ Não há instalação nem compilação. Para publicar, basta copiar `index.html`
 
 - Rolar move a câmera e o tempo da matéria. Voltar desfaz.
 - O cursor levanta as lascas. Segurar o botão (ou a barra de espaço, na seção do rosto) desmancha a peça a partir do ponto tocado; soltar remonta em uns quatro segundos.
-- No final, a régua escolhe a hora: arrastar, ou setas (uma hora) e Page Up/Page Down (seis horas). Ela começa na hora do computador da pessoa e acompanha o relógio até alguém mexer.
+- No escuro, os olhos seguem o cursor. Em tela de toque, olham em volta sozinhos.
 - `M` liga e desliga o som.
 
 ## Pastas
@@ -31,16 +31,16 @@ Não há instalação nem compilação. Para publicar, basta copiar `index.html`
 | `js/pos.js` | feixe volumétrico, foco, brilho, cor final |
 | `js/som.js` | som sintetizado |
 | `js/toque.js` | a marca do cursor na pele do metal: pinta o caminho e esfria aos poucos |
-| `js/hora.js` | o final: a hora escolhida decide a forma |
+| `js/olhos.js` | os olhos que abrem no escuro: no rosto e embaixo do véu |
 | `3d/` | código que esculpe as peças e assa a luz no Blender |
 
-Para refazer uma peça: `bash 3d/r.sh pecas.py mao` ou `bash 3d/r.sh lasca.py aro` ou `bash 3d/r.sh horas.py barco` (o caminho do Blender está em `3d/r.sh`). `3d/previa` guarda os arquivos intermediários; o site não usa. Só `vulto4.blend` é necessário para reexportar a figura.
+Para refazer uma peça: `bash 3d/r.sh pecas.py mao` ou `bash 3d/r.sh lasca.py aro` (o caminho do Blender está em `3d/r.sh`). `3d/previa` guarda os arquivos intermediários; o site não usa. Só `vulto4.blend` é necessário para reexportar a figura.
 
 ## A régua da rolagem
 
 Tudo em `js/roteiro.js` usa `x`, medido em alturas de tela. Em `x = 7` esse relógio para, e as próximas 8,8 telas (`DURA`, em `js/lasca.js`) correm dentro da lasca, na régua `u`. No HTML, os textos do percurso usam `data-x` e os de dentro da lasca usam `data-m`.
 
-No fim da página quem manda é a hora. `xDaHora`, em `js/roteiro.js`, transforma a hora escolhida num ponto entre 24,3 e 29,6 da mesma régua, e a cena anda até lá: câmera, matéria, chuva, água e luz são as mesmas do trecho rolado.
+A luz do final também está lá: `APAGA` diz em que ponto cada anel de galerias desliga, `OLHOS` quando os olhos abrem e fecham, `ACENDE` quando o feixe volta no salão e `FECHO` onde começa o último quadro. A última linha do percurso da câmera precisa continuar igual à primeira, para "Voltar ao início" recomeçar sem corte. O tempo entre as falhas de luz está em `pane`, em `js/principal.js`.
 
 ## Opções na URL
 

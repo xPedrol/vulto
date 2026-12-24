@@ -1,7 +1,7 @@
 /* O percurso inteiro numa régua só. x = rolagem em alturas de tela. */
-import { trilha } from './util.js';
+import { trilha, suave } from './util.js';
 import { POCO_Z as Z } from './cenario.js';
-export const SECOES = { salao: 2.2, materias: 3.8, grao: 2.4, registro: 11, rosto: 3.6, depois: 6.2, agora: 1.7 };
+export const SECOES = { salao: 2.2, materias: 3.8, grao: 2.4, registro: 11, rosto: 3.6, luz: 3, volta: 3.9 };
 export const INICIO = (() => { const o = {}; let a = 0; for (const [k, v] of Object.entries(SECOES)) { o[k] = a; a += v; } o.fim = a; return o; })();
 
 //        x      câmera               alvo                 fov  feixe frio fundo raio  névoa exp  foco letras gobo
@@ -40,32 +40,39 @@ const C = [
   [20.90, -5.2, 5.4, Z + 10.0,   .1, 8.3, Z,           50,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
   [21.80, -3.6, 6.7, Z + 10.4,   0, 8.6, Z,            48,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
   [22.80, -1.7, 8.3, Z + 10.6,   0, 8.6, Z,            48,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
-  [23.50,   .6, 8.0, Z + 9.8,    -.4, 10.6, Z,         54,  .9, .95, .6,  4.5, .009, 1.0, .4,  20, 0],
-  /* o dia: ponte, abrigo, barco. No fim da página a hora escolhida percorre estas mesmas linhas */
-  [24.30,  -5.0, 8.0, Z + 9.6,   .2, 12.2, Z - 5.5,    46,  4.6, 3.6, .10, 6.6, .017, 1.15, .3, 20, 0],
-  [25.40,  -1.4, 9.4, Z + 10.4,  .3, 12.5, Z - 5.5,    46,  4.2, 3.3, .10, 6.6, .017, 1.15, .3, 20, 0],
-  [25.98,   3.2, 5.6, Z + 10.0,  0, 6.4, Z,            52,  .5, 1.15, .14, 4.4, .013, 1.05, .3,  20, 0],
-  [26.55,   4.7, 1.9, Z + 9.6,   0, 2.6, Z,            50,  .30, .98, .12, 4.0, .015, 1.05, .35, 20, 0],
-  [27.55,   2.3, 1.7, Z + 10.3,  0, 2.6, Z,            50,  .28, .86, .15, 4.0, .015, 1.05, .35, 20, 0],
-  [28.12,  -2.2, 2.7, Z + 10.4,  0, 3.6, Z,            50,  .45, .46, .55, 3.6, .013, 1.0, .35, 20, 0],
-  [28.70,  -4.9, 3.0, Z + 9.3,   0, 4.35, Z,           50,  .78, .26, .78, 3.4, .012, 1.0, .35, 20, 0],
-  [29.60,  -2.6, 3.5, Z + 10.3,  0, 4.45, Z,           50,  .78, .22, .78, 3.4, .012, 1.0, .35, 20, 0],
+  /* a luz: no escuro a câmera vai para a frente do rosto e chega devagar, sem ninguém ver */
+  [24.20, -1.2, 8.4, Z + 10.2,   0, 8.6, Z,            47,  .75, .8,  .85, 5.5, .009, 1.0, .4,  20, 0],
+  [24.55,   0, 8.5, Z + 10.6,    0, 8.45, Z,           44,  .75, .8,  .85, 5.5, .007, 1.0, 0,   20, 0],
+  [25.75,   0, 8.4, Z + 8.9,     0, 8.45, Z,           44,  .75, .8,  .85, 5.5, .007, 1.0, 0,   20, 0],
+  /* a volta: o rosto se solta em brasas, elas passam, a câmera vira com elas e atravessa a porta no escuro */
+  [26.12,  -1.2, 8.3, Z + 10.2,  .2, 8.3, Z,           48,  .9,  .3,  .5,  3.4, .009, 1.0, 0,   20, 0],
+  [26.36,  -7.0, 7.9, Z + 12.5,  1, 7.4, Z + 14.5,      54,  .9,  .3,  .5,  3.4, .009, 1.0, 0,   20, 0],
+  [26.60,  -3.2, 6.8, Z + 23,    .5, 6.2, Z + 50,     56,  1.1, .3,  .5,  3.2, .010, 1.0, 0,   20, 0],
+  [26.88,  -1.0, 5.2, -27,       0, 5.0, 0,            54,  1.3, .35, .6,  3.0, .011, 1.0, 0,   20, 0],
+  [27.25,  -7.6, 3.7, -9.5,      0, 4.6, 0,            50,  1.4, .45, .7,  3.0, .011, 1.0, .3,  20, 0],
+  [27.65,  -8.4, 3.0, 4.5,       0, 4.2, 0,            46,  1.35, .5, .75, 3.0, .011, 1.0, .4,  20, 0],
+  [28.05,  -3.4, 2.5, 13,        0, 4.9, -2,           44,  1.2, .55, .85, 3.0, .011, 1.0, .2,  12, 0],
+  /* o último quadro é igual ao primeiro: dali a página recomeça sem corte */
+  [28.75,   0, 2.3, 27,          0, 7.4, -8,           44,  1.0, .70, .95, 3.0, .010, 1.12, 0,   0, 0],
 ];
 const col = i => trilha(C.map(c => c[0]), C.map(c => c[i])), T = Array.from({ length: 16 }, (_, i) => i ? col(i) : null);
 const NOMES = [null, 'cx', 'cy', 'cz', 'ax', 'ay', 'az', 'fov', 'feixe', 'frio', 'fundo', 'raio', 'nevoa', 'exp', 'foco', 'letras'], gobo = col(16);
 /* cor do feixe: 0 vermelho, 1 branco frio */
-export const corFeixe = trilha([0, 10.05, 10.7, 11.8, 12.35, 19.6, 20.2, 27.6, 28.6, 31], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0]);
+export const corFeixe = trilha([0, 10.05, 10.7, 11.8, 12.35, 19.6, 20.2, 24.5, 25, 31], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0]);
 /* quanto a mira sai para o lado, para o objeto dividir a tela com o texto */
-export const desvio = trilha([0, 20.3, 20.9, 22.8, 23.4, 26.1, 26.6, 27.5, 28.1, 28.7, 31], [0, 0, 1.15, 1.15, 0, 0, -.75, -.75, 0, .9, .9]);
+export const desvio = trilha([0, 20.3, 20.9, 24.2, 24.5, 31], [0, 0, 1.15, 1.15, 0, 0]);
 export function camera(x, o = {}) { for (let i = 1; i < 16; i++) o[NOMES[i]] = T[i](x); o.gobo = gobo(x); return o; }
 
-/* o sol: quanto o feixe pende para o lado, por metro de altura, e em que altura ele cruza o eixo do poço */
-export const PONTE_G = 0, SOL = trilha([22.9, 24.3, 25.4, 26.2, 31], [0, -.24, -.10, 0, 0]), chuva = trilha([25.3, 26.2, 27.7, 28.6], [0, 1, 1, 0]), agua = trilha([27.25, 28.55], [0, 1.25]);
-/* A hora vai de 6 (manhã) a 30 (6h do dia seguinte). Entre uma forma e outra o metal está em trânsito; parado, ele escolhe um lado. */
-const HX = trilha([6, 11.4, 12.6, 17.4, 18.6, 30], [24.32, 25.40, 26.56, 27.54, 28.72, 29.60]);
-/* fala: o que alguém diria ali. A imagem mostra a forma, o texto não a nomeia; "um" é só para quem não vê a cena. */
-export const FORMAS = [{ ate: 12, nome: 'ponte', um: 'uma ponte', fala: 'Não olhe para baixo.' }, { ate: 18, nome: 'abrigo', um: 'um abrigo', fala: 'Cabe mais um.' }, { ate: 99, nome: 'barco', um: 'um barco', fala: 'Já não dá pé.' }];
-export const formaDaHora = h => FORMAS.find(f => h < f.ate), xDaHora = (h, solta) => HX(solta ? h : h > 11.4 && h < 12 ? 11.4 : h >= 12 && h < 12.6 ? 12.6 : h > 17.4 && h < 18 ? 17.4 : h >= 18 && h < 18.6 ? 18.6 : h);
+/* Quem apaga a luz é a rolagem. As galerias do poço se desligam de cima para baixo, uma por vez, e o feixe vai por último.
+   No salão, o feixe volta primeiro, e o resto da sala aparece depois. */
+export const APAGA = [23.2, 23.45, 23.7, 23.95, 24.25], ACENDE = 27.0;
+const desliga = (x, ...ks) => { let v = 1; APAGA.forEach((a, i) => { v = v + (ks[i] - v) * suave(a, a + .05, x); }); return v; };
+export function luzes(x, o = {}) {
+  o.frio = x < 26.3 ? desliga(x, .74, .48, .24, .05, 0) : suave(ACENDE + .15, ACENDE + 1, x); o.fundo = x < 26.3 ? desliga(x, .9, .7, .5, .3, 0) : suave(ACENDE + .1, ACENDE + .9, x); o.feixe = x < 26.3 ? desliga(x, 1, 1, 1, 1, 0) : suave(ACENDE, ACENDE + .07, x);
+  o.corte = [99, 21, 14, 7, .5, -9][APAGA.filter(a => x > a + .025).length];   /* acima desta altura, nenhuma lâmpada acesa */ o.escuro = 1 - Math.max(o.frio, o.fundo, o.feixe); return o;
+}
+/* Os olhos abrem no escuro e fecham quando as lascas começam a se soltar */
+export const OLHOS = [24.5, 25.7], FECHO = 28.55;
 /* Passagens da matéria: cada uma com um modo próprio de se desfazer e se refazer */
 const base = { ordem: [.8, .8], eixoA: [0, 1, 0], eixoB: [0, 1, 0], vento: [0, 0, 0], giro: 0, abre: 0, explode: 0, queda: 0, fluxo: 1, freq: .5, lasca: .075, tremor: 0 };
 const P = (a, b, de, ate, m) => ({ a, b, de, ate, ...base, ...m });
@@ -78,9 +85,7 @@ export const PASSAGENS = [
   P('coracao', 'vulto', 15.45, 16.5, { ordem: [.3, 1], explode: 1.2, giro: 2.4, abre: .9, fluxo: .7, freq: .7, lasca: .07, tremor: .03 }),            // montagem por camadas, do chão para cima
   P('vulto', 'porta', 17.25, 18.45, { ordem: [.8, .7], eixoA: [0, 0, -1], eixoB: [0, 1, 0], vento: [0, 2.4, 1.5], fluxo: 1.5, freq: .35, lasca: .10 }), // revoada até o fundo
   P('porta', 'rosto', 19.55, 20.95, { ordem: [.35, .8], eixoB: [0, 0, 1], vento: [0, 1.0, -4], fluxo: 1.5, freq: .35, lasca: .11 }),                 // corredeira pela porta
-  P('rosto', 'ponte', 22.85, 24.25, { ordem: [.9, .9], eixoA: [0, -1, .3], eixoB: [Math.cos(PONTE_G), 0, -Math.sin(PONTE_G)], giro: 1.4, abre: .4, fluxo: 1.0, freq: .4, lasca: .12 }),   // cresce de uma parede à outra
-  P('ponte', 'abrigo', 25.45, 26.52, { ordem: [.75, .8], eixoA: [-Math.cos(PONTE_G), 0, Math.sin(PONTE_G)], eixoB: [0, 1, 0], vento: [0, -1.5, 0], fluxo: .8, freq: .45, lasca: .10 }),  // desce com a chuva
-  P('abrigo', 'barco', 27.6, 28.68, { ordem: [.8, .85], eixoA: [0, -1, 0], eixoB: [0, 1, 0], giro: 1.8, abre: .35, fluxo: .7, freq: .55, lasca: .09 }),                                 // o telhado vira casco
+  P('rosto', 'vulto', 25.52, 28.0, { ordem: [.45, .85], eixoA: [0, .5, -1], eixoB: [0, 1, 0], vento: [0, 1.0, 5], giro: .9, abre: .3, fluxo: 1.2, freq: .4, lasca: .052 }),   // brasas: volta pela porta e remonta a figura do começo, dos pés à cabeça
 ];
 export function materia(x) {
   let r = null, i = 0; for (; i < PASSAGENS.length; i++) { const p = PASSAGENS[i]; if (x < p.de) break; r = p; }

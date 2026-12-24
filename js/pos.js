@@ -9,23 +9,23 @@ export class Pos {
     const rt = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, ...o });
     this.rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: q.msaa, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }); this.vol = rt(); this.vol2 = rt(); this.mips = Array.from({ length: 6 }, () => rt()); this.ups = Array.from({ length: 5 }, () => rt());
     this.mVol = passe(/* glsl */`#include <packing>
-      uniform sampler2D uProf, uSombra; uniform mat4 uInv, uSombraM; uniform vec3 uCam, uFeixe, uFeixeCor, uNeblina; uniform vec4 uFeixeP; uniform vec4 uPt[4]; uniform vec3 uPtC[4]; uniform float uTempo, uDens, uSemente, uTeto; uniform vec2 uRes, uInc;
+      uniform sampler2D uProf, uSombra; uniform mat4 uInv, uSombraM; uniform vec3 uCam, uFeixe, uFeixeCor, uNeblina; uniform vec4 uFeixeP; uniform vec4 uPt[4]; uniform vec3 uPtC[4]; uniform float uTempo, uDens, uSemente, uTeto; uniform vec2 uRes;
       float h31(vec3 p){ p = fract(p*.1031); p += dot(p, p.zyx+31.32); return fract((p.x+p.y)*p.z); }
       float rd(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); vec2 e = vec2(0., 1.); return mix(mix(mix(h31(i), h31(i+e.yxx), f.x), mix(h31(i+e.xyx), h31(i+e.yyx), f.x), f.y), mix(mix(h31(i+e.xxy), h31(i+e.yxy), f.x), mix(h31(i+e.xyy), h31(i+e.yyy), f.x), f.y), f.z); }
       void main(){
         float z = texture2D(uProf, vU).x; vec4 w = uInv*vec4(vU*2.-1., z*2.-1., 1.); vec3 P = w.xyz/w.w, rd_ = P-uCam; float D = min(length(rd_), 120.); vec3 d = rd_/max(length(rd_), 1e-4), ac = vec3(0.);
         float T = exp(-D*uDens); ac += uNeblina*(1.-T);
         for (int i = 0; i < 4; i++) { if (uPt[i].w <= 0.) continue; vec3 q = uCam-uPt[i].xyz; float b = dot(q, d), c = dot(q, q)-b*b, s = inversesqrt(max(c, .02)+uPt[i].w*uPt[i].w); ac += uPtC[i]*(atan((D+b)*s)-atan(b*s))*s; }
-        /* feixe: cilindro, marcha com sombra. Inclinado, vira vertical num espaço cisalhado */
-        vec2 o = uCam.xz-uFeixe.xz-uInc*uCam.y, dx = d.xz-uInc*d.y; float Rm = uFeixeP.x*1.02, a = dot(dx, dx), b = dot(o, dx), c = dot(o, o)-Rm*Rm, k = b*b-a*c;
+        /* feixe: cilindro, marcha com sombra */
+        vec2 o = uCam.xz-uFeixe.xz, dx = d.xz; float Rm = uFeixeP.x*1.02, a = dot(dx, dx), b = dot(o, dx), c = dot(o, o)-Rm*Rm, k = b*b-a*c;
         if (k > 0. && a > 1e-5 && uFeixeCor.r+uFeixeCor.b > 0.) { k = sqrt(k); float t0 = max((-b-k)/a, 0.), t1 = min((-b+k)/a, D); if (d.y > .001) t1 = min(t1, (uTeto-uCam.y)/d.y);
           if (t1 > t0) { float st = (t1-t0)/float(PASSOS), j = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))+uSemente), s = 0.;
-            for (int i = 0; i < PASSOS; i++) { vec3 p = uCam+d*(t0+st*(float(i)+j)); if (p.y < 0.) break; float h = uFeixe.y+uFeixeP.y-p.y, r = length(p.xz-uFeixe.xz-uInc*p.y)/(uFeixeP.x*h/uFeixeP.y); if (r > 1.) continue;
+            for (int i = 0; i < PASSOS; i++) { vec3 p = uCam+d*(t0+st*(float(i)+j)); if (p.y < 0.) break; float h = uFeixe.y+uFeixeP.y-p.y, r = length(p.xz-uFeixe.xz)/(uFeixeP.x*h/uFeixeP.y); if (r > 1.) continue;
               float n = rd(vec3(p.x*.9, p.y*.16+uTempo*.22, p.z*.9))*.75+rd(vec3(p.xz*2.6, p.y*.5+uTempo*.5).xzy)*.45; n = .035+n*n*n*n*4.2; float bo = 1.-smoothstep(.55, 1., r); vec4 sc = uSombraM*vec4(p, 1.); sc.xyz /= sc.w; float lz = 1.;
               if (uFeixeP.z > .5 && sc.x > 0. && sc.x < 1. && sc.y > 0. && sc.y < 1. && sc.z < 1.) lz = step(sc.z-.002, unpackRGBAToDepth(textureLod(uSombra, sc.xy, 0.)));
               s += lz*bo*n*mix(.42, 1.7, clamp(p.y/20., 0., 1.)); }
             ac += uFeixeCor*s*st*.0120; } }
-        gl_FragColor = vec4(ac, T); }`, { uProf: { value: null }, uSombra: { value: null }, uInv: { value: new THREE.Matrix4() }, uSombraM: { value: new THREE.Matrix4() }, uCam: V(0, 0, 0), uFeixe: V(0, 0, 0), uFeixeCor: V(0, 0, 0), uNeblina: V(0, 0, 0), uFeixeP: V(3, 40, 1, .8), uPt: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPtC: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) }, uTempo: { value: 0 }, uDens: { value: .01 }, uSemente: { value: 0 }, uTeto: { value: 32 }, uRes: V(1, 1), uInc: V(0, 0) }); this.mVol.defines = { PASSOS: q.passos };
+        gl_FragColor = vec4(ac, T); }`, { uProf: { value: null }, uSombra: { value: null }, uInv: { value: new THREE.Matrix4() }, uSombraM: { value: new THREE.Matrix4() }, uCam: V(0, 0, 0), uFeixe: V(0, 0, 0), uFeixeCor: V(0, 0, 0), uNeblina: V(0, 0, 0), uFeixeP: V(3, 40, 1, .8), uPt: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPtC: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) }, uTempo: { value: 0 }, uDens: { value: .01 }, uSemente: { value: 0 }, uTeto: { value: 32 }, uRes: V(1, 1) }); this.mVol.defines = { PASSOS: q.passos };
     this.mBor = passe(`uniform sampler2D uA; uniform vec2 uPx; void main(){ vec4 s = vec4(0.); for (int x = -2; x < 3; x++) for (int y = -2; y < 3; y++) s += texture2D(uA, vU+vec2(float(x), float(y))*uPx); gl_FragColor = s/25.; }`, { uA: { value: null }, uPx: V(0, 0) });
     this.mDesce = passe(`uniform sampler2D uA, uVol; uniform vec2 uPx; uniform float uPrim; vec3 L(vec2 o){ vec2 u = vU+o*uPx; vec3 c = texture2D(uA, u).xyz; if (uPrim > .5) { vec4 v = texture2D(uVol, u); c = min(c, vec3(60.))*v.w+v.xyz; c /= 1.+max(c.r, max(c.g, c.b))*.05; } return c; }
       void main(){ vec3 a = L(vec2(-1., -1.))+L(vec2(1., -1.))+L(vec2(-1., 1.))+L(vec2(1., 1.)), b = L(vec2(-2., 0.))+L(vec2(2., 0.))+L(vec2(0., -2.))+L(vec2(0., 2.)); gl_FragColor = vec4(a*.17+b*.06+L(vec2(0.))*.08, 1.); }`, { uA: { value: null }, uVol: { value: null }, uPx: V(0, 0), uPrim: { value: 0 } });

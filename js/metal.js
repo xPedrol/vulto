@@ -104,7 +104,7 @@ void metal(out vec3 P, out vec3 N){
   vInfo = vec4(s, mix(mix(kA.x, kB.x, q), 1., k3), mix(kA.y, kB.y, q), sobe*(1.-smoothstep(.06, .42, t))*(1.-uSoltos.x)*desce+re*(1.-re)*2.5+l*.35);
 }`;
 const FRAG_DECL = /* glsl */`
-uniform sampler2D uMetal; uniform float uCalor, uEscT, uSujo; uniform vec3 uCalorCor;
+uniform sampler2D uMetal; uniform float uCalor, uEscT, uSujo, uBrasa; uniform vec3 uCalorCor;
 varying vec3 vRest, vBari, vRestN; varying vec4 vInfo; varying vec2 vLado; flat varying vec3 vPlano; varying float vH;
 vec3 tri(vec3 p, vec3 n, float e){ vec3 w = pow(abs(n), vec3(5.)); w /= w.x+w.y+w.z; p *= e; return texture2D(uMetal, p.zy).xyz*w.x+texture2D(uMetal, p.xz).xyz*w.y+texture2D(uMetal, p.xy).xyz*w.z; }`;
 
@@ -120,7 +120,7 @@ export function criarMetal(N, texMetal, opc = {}) {
     uRaioC: { value: new V3(0, 0, 1) }, uLente: { value: new THREE.Vector4(0, 0, 0, 1.9) }, uPegada: { value: null }, uTela: { value: new THREE.Matrix4() }, uTelaC: { value: new THREE.Vector2() }, uBuracoC: { value: new V3() }, uRompeC: { value: new V3() },
     uMetal: { value: texMetal }, uCalorCor: { value: new THREE.Color(1, .035, .02) },
   };
-  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uAltura: 1, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uEscT: .55, uSujo: 1, uSemSombra: 0 })) U[k] = { value: v };
+  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uAltura: 1, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uBrasa: 0, uEscT: .55, uSujo: 1, uSemSombra: 0 })) U[k] = { value: v };
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .4, side: THREE.FrontSide }); mat.envMapIntensity = 1;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
@@ -139,7 +139,8 @@ export function criarMetal(N, texMetal, opc = {}) {
         { vec3 T = normalize(cross(normal, abs(normal.y) < .95 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), Bt = cross(normal, T); vec2 d = (tm.xy-.5)*1.5+(tf.xy-.5)*1.3; normal = normalize(normal+(T*d.x+Bt*d.y)*(topo > .5 ? 1. : 1.4)); }`)
       .replace('#include <normal_fragment_maps>', '')
       .replace('#include <aomap_fragment>', `float oc = mix(1., vInfo.y, .92); reflectedLight.indirectDiffuse *= oc; reflectedLight.indirectSpecular *= mix(oc, 1., .12)*mix(1., .5, fresta); reflectedLight.directSpecular *= mix(1., oc, .5);`)
-      .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += uCalorCor*uCalor*vInfo.w*(quina*1.0+(1.-topo)*.55+.05);`);
+      .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += uCalorCor*uCalor*vInfo.w*(quina*1.0+(1.-topo)*.55+.05);
+        if (uBrasa > 0.) { float bs = pow(vH, 7.); totalEmissiveRadiance += vec3(1., .022, .012)*uBrasa*solto*(.035+1.5*bs)*(.18+quina+(1.-topo)*.6); }   /* no escuro, algumas lascas vão em brasa */`);
   };
   const prof = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   /* uSemSombra apaga a sombra lasca por lasca, para ela não sumir de uma vez */

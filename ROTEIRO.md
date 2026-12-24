@@ -2,7 +2,7 @@
 
 **Conceito em uma frase:** um metal que aceita qualquer forma, contado por quem o encontrou.
 
-**Objetivo e CTA:** a pessoa escolhe a hora e o metal vira o que aquela hora pede. Começa na hora real de quem está vendo ("Ver a forma de agora", "Voltar para agora", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
+**Objetivo e CTA:** a pessoa chega perto, desmancha, entra, e no fim descobre que quem observava era ele ("Chegar mais perto", "Voltar ao início", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
 
 **O nome:** vulto é a silhueta que mal se vê, o volume de um corpo e a escultura feita para ser vista de todos os lados ("escultura de vulto").
 
@@ -10,7 +10,7 @@
 
 **Fio condutor:** a mesma matéria. Os mesmos 60 mil fragmentos fazem todas as peças, da primeira à última tela. Nenhum é criado ou apagado: cada um é um triângulo real da superfície, que ganha espessura quando se solta e volta a ser pele quando pousa.
 
-**Motivo gráfico:** a fresta. Uma linha vermelha vertical dentro de uma massa preta. É o contador do carregamento, o vão das letras do logotipo, a luz do portal, o pegador da régua do dia.
+**Motivo gráfico:** a fresta. Uma linha vermelha vertical dentro de uma massa preta. É o contador do carregamento, o vão das letras do logotipo, a luz do portal, a primeira abertura dos olhos.
 
 ## Identidade
 
@@ -34,10 +34,11 @@ Peso. As coisas grandes demoram a sair do lugar e param de uma vez. `cubic-bezie
 2. A rolagem é o relógio da matéria. Subir a página desfaz.
 3. Cada mudança de forma tem um modo próprio (erosão, implosão, queda, enxame, montagem por camadas).
 4. Títulos abrem pela largura da letra, como fresta.
+5. Os olhos são a exceção: não obedecem à rolagem. Abrem, piscam e procuram o cursor no próprio tempo.
 Nunca se movem: a frase que está sendo lida e os botões.
 
 **Tecnologia visual:** 3D em tempo real (three.js, shaders próprios). Peças e ambientes modelados por código no Blender (`3d/`), luz indireta calculada no Cycles e dividida em grupos que acendem e apagam. Feixe volumétrico com sombra dos fragmentos, piso molhado com reflexo real.
-**Momentos-assinatura:** ver uma única lasca se abrir e mostrar como funciona; segurar o rosto até ele romper; arrastar o dia e ver a ponte virar abrigo e o abrigo virar barco.
+**Momentos-assinatura:** ver uma única lasca se abrir e mostrar como funciona; segurar o rosto até ele romper; apagar a luz e ver o rosto abrir os olhos.
 **Som:** pedido no briefing. Todo sintetizado no navegador, ligado ao movimento da matéria. Botão e tecla M.
 
 ## Seções
@@ -79,16 +80,22 @@ Nunca se movem: a frase que está sendo lida e os botões.
 |       até a cicatriz.          |
 ```
 6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas, à direita; à esquerda, "Lembra alguém?". Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
-7. **Um dia de uso (6,2 telas).** Uma história de três frases, no mesmo poço, contada pelo que faltava. "De manhã, faltava chão": uma ponte entre as galerias, com o sol entrando inclinado pela claraboia. "À tarde, faltava teto": a ponte desce com a chuva e vira abrigo, com bancos e uma lanterna. "À noite, sobrava água": o poço alagou e o telhado virou casco. O nível da água, o reflexo e a chuva são reais na cena.
-8. **Agora (final).** A cena vai para a hora de quem está vendo: "Agora, 21h52. Já não dá pé." O texto nunca diz a forma, porque a imagem já mostra: é o que alguém falaria ali ("Não olhe para baixo." na ponte, "Cabe mais um." no abrigo). Uma régua de 24 horas, das 6h às 6h, com a fresta vermelha como pegador. Arrastar o dia muda peça, luz, chuva e água juntas. O metal nunca para no meio: perto das trocas (12h e 18h) ele assenta na forma da hora. Voltar para agora, baixar imagem, rodapé curto.
+7. **A luz (penúltima, 3 telas).** Ainda diante do rosto, "O último a sair apaga a luz." No dia 97 ninguém quis apagar; agora a rolagem apaga. As galerias se desligam de cima para baixo, com um estalo de chave cada, depois o chão vermelho, e o feixe por último. Fica tudo preto. Então o rosto, que foi esculpido de olhos fechados, abre os olhos: primeiro uma fresta, depois inteiros, vermelhos, seguindo o cursor. Dá para ouvir as batidas do dia 41. Sem texto.
 ```
-|        a forma da hora         |
-| Agora, 21h52.                  |
-| Já não dá pé.                  |
-| |--|--|--|--|--|--|--#--|--|--||
-| manhã    tarde    noite        |
-| Arraste a hora.  [Baixar imagem]|
+|                                |
+|          -o-      -o-          |
+|                         /      |
+|                        /       |
 ```
+8. **A volta (última, 3,9 telas).** Os olhos fecham e o rosto se solta em brasas, que passam por quem está vendo. "Hora de voltar." A câmera vira com elas e atravessa a porta no escuro. O feixe acende no salão, e as mesmas lascas remontam a figura velada no pedestal, dos pés à cabeça. A câmera recua até o quadro exato da abertura: "Ainda tem alguém aqui." responde ao "Havia alguém aqui." do começo. De vez em quando a luz falha por uns dois segundos, e só aí dá para ver os olhos embaixo do véu. "Voltar ao início" recomeça sem corte, porque o último quadro é igual ao primeiro.
+```
+|   V  U  L  T  O                |
+|          |feixe|               |
+|          figura                |
+| Ainda tem                      |
+| alguém aqui. [Início] [Imagem] |
+```
+   Este final substituiu dois: escrever uma palavra e escolher a hora do dia (ponte, abrigo e barco). Os dois abriam assunto novo na hora de fechar.
 
 ## Interface fixa
 Logotipo à esquerda, som à direita. Mais nada.
@@ -96,8 +103,8 @@ Logotipo à esquerda, som à direita. Mais nada.
 ## Celular, acessibilidade e desempenho
 - Dois conjuntos de peças: 60 mil fragmentos no computador, 22 mil no celular.
 - A qualidade cai sozinha se faltar quadro: resolução, reflexo, passos do feixe.
-- Movimento reduzido: sem rolagem suave, sem balanço de câmera, troca direta entre estados, chuva parada como numa foto.
-- Sem WebGL 2: uma imagem da própria cena na abertura e todo o texto. A régua da hora continua funcionando, só com as frases.
+- Movimento reduzido: sem rolagem suave, sem balanço de câmera, troca direta entre estados, olhos parados, sem falha de luz no fim.
+- Sem WebGL 2: uma imagem da própria cena na abertura e todo o texto, com uma descrição curta de cada cena.
 
 ## Restrições
 Nenhum filme, jogo ou marca é citado. Nenhum modelo de terceiros. Aviso de ficção no rodapé.
