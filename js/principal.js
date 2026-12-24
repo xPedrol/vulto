@@ -101,9 +101,9 @@ async function montar() {
   const centro = (f, o) => { caixaT.min.set(...f.lo); caixaT.max.set(...f.hi); return caixaT.applyMatrix4(f.m).getCenter(o); };
   function ligarFormas(A, B, p) { U.uTA.value = A.tex; U.uTB.value = B.tex; U.uN.value.set(A.nt, B.nt, N, 0); U.uMA.value.copy(A.m); U.uMB.value.copy(B.m); U.uEscA.value = A.escala; U.uEscB.value = B.escala; U.uSoltos.value.set(A.solto, B.solto); U.uOrdem.value.set(...p.ordem); U.uEixoA.value.set(...p.eixoA); U.uEixoB.value.set(...p.eixoB); const f1 = faixa(A, p.eixoA), f2 = faixa(B, p.eixoB); U.uFaixa.value.set(f1[0], f1[1], f2[0], f2[1]); centro(A, U.uCentro.value); centro(B, U.uCentroB.value); U.uVento.value.set(...p.vento); for (const [k, u] of [['giro', 'uGiro'], ['abre', 'uAbre'], ['explode', 'uExplode'], ['queda', 'uQueda'], ['fluxo', 'uFluxo'], ['freq', 'uFreq'], ['lasca', 'uLasca'], ['tremor', 'uTremor']]) U[u].value = p[k]; }
   /* No fim, de vez em quando a luz falha por PANE segundos; os olhos abrem DESPERTA segundos depois. É só aí que dá para ver quem está embaixo do véu. */
-  let proxima = 1.8, chaves = 0, acesaAntes = false, faseE = 0; const PANE = 4.8, DESPERTA = .85; function pane(x, dt) {
+  let proxima = 1.8, chaves = 0, acesaAntes = false, faseE = 0; const PANE = 4.2, DESPERTA = .85; function pane(x, dt) {
     if (calmo || x < FECHO || abertura < 0) { proxima = 1.8; return 0; } proxima -= dt; if (proxima > 0) return 0; const p = -proxima, antes = p - dt;
-    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 8 + Math.random() * 4; return 0; }
+    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 9 + Math.random() * 6; return 0; }
     return p < .07 ? .6 : p < .2 ? .1 : p < PANE ? 1 : 1 - suave(PANE, PANE + .1, p);   // engasga uma vez, apaga, volta
   }
   function quadro(dt, r, agora) {
