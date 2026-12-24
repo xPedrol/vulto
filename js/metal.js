@@ -3,14 +3,24 @@
 import * as THREE from 'three';
 import { empacotar, octa } from './carga.js';
 import { sorteio } from './util.js';
-const LARG = 512;
+const LARG = 512, AMOSTRA = 1500;
 
 export function forma(p, extra = {}) {   // peça -> textura de inteiros (3 cantos por fragmento)
   const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < p.nt * 9; i++) { const v = p.pos[i], k = i % 3; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; }
   const alt = Math.ceil(p.nt / LARG), u = new Uint32Array(LARG * 3 * alt * 4), f = new Float32Array(u.buffer);
   for (let i = 0; i < p.nt * 3; i++) { f[i * 4] = p.pos[i * 3]; f[i * 4 + 1] = p.pos[i * 3 + 1]; f[i * 4 + 2] = p.pos[i * 3 + 2]; u[i * 4 + 3] = p.ex[i]; }
   const t = new THREE.DataTexture(u, LARG * 3, alt, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'RGBA32UI'; t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
-  return { nome: p.nome, tex: t, nt: p.nt, solto: 0, m: new THREE.Matrix4(), escala: 1, lo, hi, ...extra };
+  const am = new Float32Array(AMOSTRA * 3); for (let i = 0; i < AMOSTRA; i++) { const j = Math.floor((i + .5) * p.nt / AMOSTRA) * 9; for (let e = 0; e < 3; e++) am[i * 3 + e] = (p.pos[j + e] + p.pos[j + 3 + e] + p.pos[j + 6 + e]) / 3; }   // centros de algumas lascas, para as contas feitas fora da placa de vídeo
+  return { nome: p.nome, tex: t, nt: p.nt, solto: 0, m: new THREE.Matrix4(), escala: 1, lo, hi, am, ...extra };
+}
+/* Depois de solta, a peça parece fechada antes de uRompe chegar a zero, e quanto antes depende da peça e do ponto tocado.
+   Repete a conta do rompimento do shader (`re`, em metal()) na amostra e devolve o uRompe em que a última lasca encaixa: sobra só `resto` do que estava aberto (0: nada chegou a abrir). */
+export function fechaEm(f, U, r0, resto = .0007) {
+  const c = U.uRompeC.value, k = .60 / U.uEstouro.value, n = f.am.length / 3, r = sorteio(3), v = new THREE.Vector3(), L = [], { sin, cos } = Math, fim = U.uT.value > .5;
+  const mancha = ({ x, y, z }) => fim ? (sin(z * 1.71 + 4) + cos(x * .99 + 3)) * .25 + (sin(x * 3.84 - .9) + cos(y * 3.36 + 1)) * .1 : (sin(y * 1.53 + 3) + cos(z * 1.17 - 2.1)) * .25 + (sin(z * 4.94 + 7.2) + cos(x * 2.86 + 5.4)) * .11;
+  for (let i = 0; i < n; i++) { const w = r(), y = r(); v.fromArray(f.am, i * 3).applyMatrix4(f.m); L.push([1.35 + .35 * (w + mancha(v)), v.distanceTo(c) * k + y * .26, .15 + w]); }
+  const aberto = R => { let s = 0; for (const [a, b, p] of L) { const q = Math.min(1, Math.max(0, (R * a - b) / .75)); s += q * q * (3 - 2 * q) * p; } return s / n; };
+  const tudo = aberto(r0), alvo = tudo * resto; if (tudo < .0003) return 0; let a = 0, b = r0; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (aberto(m) > alvo) b = m; else a = m; } return b;
 }
 /* Formas sem superfície (nuvem, hélice): lascas espalhadas por uma função */
 export function enxame(nome, nt, fn, lado = .05) {
@@ -109,7 +119,7 @@ export function criarMetal(N, texMetal, opc = {}) {
     uRaioO: { value: new V3(0, 0, 1e4) }, uRaioD: { value: new V3(0, 0, 1) }, uRaioC: { value: new V3(0, 0, 1) }, uLente: { value: new THREE.Vector4(0, 0, 0, 1.9) }, uToque: { value: new THREE.Vector4(.6, 0, 1, 0) }, uRastro: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1e4, 0)) }, uBuracoC: { value: new V3() }, uRompeC: { value: new V3() },
     uMetal: { value: texMetal }, uCalorCor: { value: new THREE.Color(1, .035, .02) },
   };
-  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uEscT: .55, uSujo: 1 })) U[k] = { value: v };
+  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uEscT: .55, uSujo: 1, uSemSombra: 0 })) U[k] = { value: v };
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .4, side: THREE.FrontSide }); mat.envMapIntensity = 1;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
@@ -131,7 +141,8 @@ export function criarMetal(N, texMetal, opc = {}) {
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += uCalorCor*uCalor*vInfo.w*(quina*1.0+(1.-topo)*.55+.05);`);
   };
   const prof = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-  prof.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_DECL).replace('#include <begin_vertex>', 'vec3 mP, mN; metal(mP, mN); vec3 transformed = mP;').replace('#include <project_vertex>', 'vec4 mvPosition = viewMatrix*vec4(transformed, 1.); gl_Position = projectionMatrix*mvPosition;'); };
+  /* uSemSombra apaga a sombra lasca por lasca, para ela não sumir de uma vez */
+  prof.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uSemSombra;\n' + VERT_DECL).replace('#include <begin_vertex>', 'vec3 mP, mN; metal(mP, mN); vec3 transformed = mP;').replace('#include <project_vertex>', 'vec4 mvPosition = viewMatrix*vec4(transformed, 1.); gl_Position = projectionMatrix*mvPosition; if (vH < uSemSombra) gl_Position = vec4(2., 2., 2., 1.);'); };
   const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.customDepthMaterial = prof;
   return { mesh, U, mat, prof, N };
 }

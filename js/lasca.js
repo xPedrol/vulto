@@ -6,11 +6,11 @@ import { matAco, geometria } from './metal.js';
 export const DURA = 8.8;
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion, M4 = THREE.Matrix4, X = new V3(1, 0, 0), Y = new V3(0, 1, 0), Z = new V3(0, 0, 1), PI = Math.PI, R0 = .812;
 
-/* percurso da câmera, medido a partir do centro da lasca */
+/* percurso da câmera, medido a partir do centro da lasca. A linha 0 repete a câmera de fora em x = 7 (js/roteiro.js): se uma mudar, a outra muda junto, senão a entrada dá um corte */
 //   u      câmera               alvo              fov  feixe frio  fundo raio foco  lado  perto(raio do que está em foco)
 const C = [
-  [0.00,   0, 0, 6.1,           0, -.14, 0,       34,  .30, 1.00, .90, 1.7, 2.0,  0,    .2],
-  [0.70,   .9, .45, 4.9,        0, -.10, 0,       36,  .35, 1.00, .80, 1.7, 1.3,  .60,  .2],
+  [0.00,   0, 0, 6.1,           0, 0, 0,          34,  .30, 1.00, 1.30, 3.0, 2.6, 0,    .2],
+  [0.70,   .9, .45, 4.9,        0, -.04, 0,       36,  .35, 1.00, .95, 2.1, 1.6,  .60,  .2],
   [1.25,   1.7, 1.0, 4.3,       0, -.05, .1,      38,  .40, 1.00, .75, 1.7, .8,   1.0,  .4],
   [1.95,   1.2, 1.35, 4.2,      0, -.05, .1,      38,  .60, .85,  .60, 1.7, .8,   1.0,  .4],
   [2.60,  -.85, 1.75, 3.40,     0, .02, 0,        40,  1.25, .50, .35, 1.6, .9,   -1.2, .6],
@@ -22,7 +22,9 @@ const C = [
   [7.15,   .16, .16, .86,       0, .01, 0,        42,  .90, .85,  .55, 1.3, 1.0,  -.95, .12],
   [7.95,  -.09, .07, .56,       0, .01, 0,        40,  .90, .85,  .45, 1.3, 1.0,  -.95, .05],
   [8.45,   0, 0, .115,          0, 0, 0,          40,  .90, .80,  .40, 1.3, .8,   0,    0],
-  [8.80,   0, 0, .010,          0, 0, 0,          40,  .90, .80,  .40, 1.3, .8,   0,    0],
+  [8.57,   0, 0, .042,          0, 0, 0,          40,  .90, .80,  .40, 1.3, .8,   0,    0],
+  [8.68,   0, 0, .016,          0, 0, 0,          40,  .90, .80,  .40, 1.3, .8,   0,    0],
+  [8.80,   0, 0, .006,          0, 0, 0,          40,  .90, .80,  .40, 1.3, .8,   0,    0],
 ];
 const N = [null, 'cx', 'cy', 'cz', 'ax', 'ay', 'az', 'fov', 'feixe', 'frio', 'fundo', 'raio', 'foco', 'lado', 'perto'], T = N.map((_, i) => i ? trilha(C.map(c => c[0]), C.map(c => c[i])) : null);
 export function rumo(u, o) { for (let i = 1; i < N.length; i++) o[N[i]] = T[i](u); return o; }
@@ -76,9 +78,9 @@ export function criarLasca(P, vulto, tex) {
     quadro(u, x, tt, dt, px, py, calmo) {
       tempo.value = tt; eventos.length = 0; const passou = v => ant >= 0 && (ant < v) !== (u < v); for (const [v, nome] of [[.78, 'abre'], [2.35, 'carga'], [4.36, 'encaixa'], [4.66, 'encaixa'], [4.98, 'solta'], [6.85, 'nucleo']]) if (passou(v)) eventos.push(nome); ant = u;
       const vai = calmo ? 0 : 1;
-      /* postura: chega girando, deita para receber o feixe, fica de pé para as vizinhas */
-      const ch = 1 - suave(6.15, 6.98, x), e1 = suave(1.95, 2.6, u), e2 = suave(3.45, 4.05, u), e3 = suave(5.1, 5.6, u), e4 = suave(6.5, 7.0, u);
-      G.copy(pose(-.06 + py * .22 - .42 * ch, -.30 + Math.sin(tt * .32) * .10 * vai + px * .35 + (-1.1 + (x - 5.8) * 1.35) * ch, .04 + .30 * ch));
+      /* postura: chega girando e só assenta já no mergulho, para o movimento não parar na entrada; deita para receber o feixe, fica de pé para as vizinhas */
+      const xc = x + Math.min(u, 1), ch = 1 - suave(6.15, 7.5, xc), e1 = suave(1.95, 2.6, u), e2 = suave(3.45, 4.05, u), e3 = suave(5.1, 5.6, u), e4 = suave(6.5, 7.0, u);
+      G.copy(pose(-.06 + py * .22 - .42 * ch, -.30 + Math.sin(tt * .32) * .10 * vai + px * .35 + (-1.1 + (xc - 5.8) * 1.35) * ch, .04 + .30 * ch));
       G.slerp(pose(-1.12 + Math.sin(tt * .4) * .03 * vai, .10, .12 + tt * .02 * vai), e1); G.slerp(pose(.02, -.16 + Math.sin(tt * .3) * .03 * vai, PI / 6), e2); G.slerp(pose(tt * .05 * vai, tt * .09 * vai, 0), e3); G.slerp(prontoQ.identity(), e4); g.quaternion.copy(G);
       const abreI = suave(5.05, 5.65, u), some = suave(6.6, 7.2, u), corpo = 1 + abreI * 1.25 + some;
 

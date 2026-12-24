@@ -1,7 +1,7 @@
 /* O percurso inteiro numa régua só. x = rolagem em alturas de tela. */
 import { trilha } from './util.js';
 import { POCO_Z as Z } from './cenario.js';
-export const SECOES = { salao: 2.2, materias: 3.8, grao: 2.4, registro: 11, rosto: 3.6, depois: 4.4, ordem: 1.7 };
+export const SECOES = { salao: 2.2, materias: 3.8, grao: 2.4, registro: 11, rosto: 3.6, depois: 6.2, agora: 1.7 };
 export const INICIO = (() => { const o = {}; let a = 0; for (const [k, v] of Object.entries(SECOES)) { o[k] = a; a += v; } o.fim = a; return o; })();
 
 //        x      câmera               alvo                 fov  feixe frio fundo raio  névoa exp  foco letras gobo
@@ -14,8 +14,8 @@ const C = [
   [3.40,   0.7, 5.6, .5,         0.2, 5.9, -12,        52,  .8, .8,  .9, 3.0, .012, 1.0, .8, 20, 0],
   [4.60,  -0.6, 6.4, -6,         0, 6.6, -22,          52,  .6,  .75, 1.5, 3.0, .016, 1.0, 1.2, 20, 0],
   [5.60,  -0.2, 6.9, -10.5,      0, 7.0, -24,          48,  .4,  .75, 1.6, 3.0, .016, 1.0, 1.6, 20, 0],
-  [6.45,   0, 7, -14.4,          0, 7, -16.4,          34,  .3,  1.0, 1.3, 3.0, .014, 1.0, 2.6, 20, 0],
-  [7.75,   0, 7, -14.3,          0, 7, -16.4,          34,  .3,  1.0, 1.3, 3.0, .014, 1.0, 2.6, 20, 0],
+  [6.70,   0, 7, -14.4,          0, 7, -20.5,          34,  .3,  1.0, 1.3, 3.0, .014, 1.0, 2.6, 20, 0],
+  [7.75,   0, 7, -14.4,          0, 7, -20.5,          34,  .3,  1.0, 1.3, 3.0, .014, 1.0, 2.6, 20, 0],
   [8.35,   0.6, 5.6, -4,         0, 5.6, -18,          48,  .8,  .7,  1.0, 3.0, .012, 1.0, 1.0, 20, 0],
   [9.10,   4.2, 1.7, 9.2,        0, 3.2, -1,           42,  1.0, .62, .45, 3.2, .010, 1.0, .5,  20, 1],
   [9.95,   3.0, 1.9, 9.8,        -.2, 3.4, -1,         42,  1.0, .62, .45, 3.2, .010, 1.0, .5,  20, 1],
@@ -40,21 +40,31 @@ const C = [
   [20.90, -5.2, 5.4, Z + 10.0,   .1, 8.3, Z,           50,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
   [21.80, -3.6, 6.7, Z + 10.4,   0, 8.6, Z,            48,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
   [22.80, -1.7, 8.3, Z + 10.6,   0, 8.6, Z,            48,  .75, .8,  .85, 5.5, .009, 1.0, .5,  20, 0],
-  [23.50,  1.6, 12.5, Z + 5.0,   -3, 13.5, Z - 6,      56,  .8,  .70, 1.0, 2.2, .010, 1.0, .4,  20, 0],
-  [24.60, -2.4, 21, Z + 2.8,     5, 22, Z - 7,         60,  1.0, .62, .9,  1.5, .009, 1.0, .4,  20, 0],
-  [25.60, -1.6, 30.5, Z - 2.4,   3.5, 31.5, Z + 9,     60,  1.0, .62, .8,  1.5, .009, 1.0, .4,  20, 0],
-  [26.50,  1.8, 39.5, Z - 1.2,   -8, 40.6, Z + 1,      58,  .9, .62, .8,  1.8, .009, 1.0, .4,  20, 0],
-  [27.35,  .3, 45.2, Z + 6.3,    0, 46.0, Z - 5.5,     50,  .34, .32, 1.1,  22, .006, 1.0, .3,  20, 0],
-  [28.10,  0, 45.0, Z + 6.8,     0, 45.9, Z - 5.5,     50,  .34, .32, 1.1, 22, .006, 1.0, .3,  20, 0],
+  [23.50,   .6, 8.0, Z + 9.8,    -.4, 10.6, Z,         54,  .9, .95, .6,  4.5, .009, 1.0, .4,  20, 0],
+  /* o dia: ponte, abrigo, barco. No fim da página a hora escolhida percorre estas mesmas linhas */
+  [24.30,  -5.0, 8.0, Z + 9.6,   .2, 12.2, Z - 5.5,    46,  4.6, 3.6, .10, 6.6, .017, 1.15, .3, 20, 0],
+  [25.40,  -1.4, 9.4, Z + 10.4,  .3, 12.5, Z - 5.5,    46,  4.2, 3.3, .10, 6.6, .017, 1.15, .3, 20, 0],
+  [25.98,   3.2, 5.6, Z + 10.0,  0, 6.4, Z,            52,  .5, 1.15, .14, 4.4, .013, 1.05, .3,  20, 0],
+  [26.55,   4.7, 1.9, Z + 9.6,   0, 2.6, Z,            50,  .30, .98, .12, 4.0, .015, 1.05, .35, 20, 0],
+  [27.55,   2.3, 1.7, Z + 10.3,  0, 2.6, Z,            50,  .28, .86, .15, 4.0, .015, 1.05, .35, 20, 0],
+  [28.12,  -2.2, 2.7, Z + 10.4,  0, 3.6, Z,            50,  .45, .46, .55, 3.6, .013, 1.0, .35, 20, 0],
+  [28.70,  -4.9, 3.0, Z + 9.3,   0, 4.35, Z,           50,  .78, .26, .78, 3.4, .012, 1.0, .35, 20, 0],
+  [29.60,  -2.6, 3.5, Z + 10.3,  0, 4.45, Z,           50,  .78, .22, .78, 3.4, .012, 1.0, .35, 20, 0],
 ];
 const col = i => trilha(C.map(c => c[0]), C.map(c => c[i])), T = Array.from({ length: 16 }, (_, i) => i ? col(i) : null);
 const NOMES = [null, 'cx', 'cy', 'cz', 'ax', 'ay', 'az', 'fov', 'feixe', 'frio', 'fundo', 'raio', 'nevoa', 'exp', 'foco', 'letras'], gobo = col(16);
 /* cor do feixe: 0 vermelho, 1 branco frio */
-export const corFeixe = trilha([0, 10.05, 10.7, 11.8, 12.35, 19.6, 20.2, 22.9, 23.4, 28], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0]);
+export const corFeixe = trilha([0, 10.05, 10.7, 11.8, 12.35, 19.6, 20.2, 27.6, 28.6, 31], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0]);
 /* quanto a mira sai para o lado, para o objeto dividir a tela com o texto */
-export const desvio = trilha([0, 20.3, 20.9, 22.8, 23.4, 28], [0, 0, 1.15, 1.15, 0, 0]);
+export const desvio = trilha([0, 20.3, 20.9, 22.8, 23.4, 26.1, 26.6, 27.5, 28.1, 28.7, 31], [0, 0, 1.15, 1.15, 0, 0, -.75, -.75, 0, .9, .9]);
 export function camera(x, o = {}) { for (let i = 1; i < 16; i++) o[NOMES[i]] = T[i](x); o.gobo = gobo(x); return o; }
 
+/* o sol: quanto o feixe pende para o lado, por metro de altura, e em que altura ele cruza o eixo do poço */
+export const PONTE_G = 0, SOL = trilha([22.9, 24.3, 25.4, 26.2, 31], [0, -.24, -.10, 0, 0]), chuva = trilha([25.3, 26.2, 27.7, 28.6], [0, 1, 1, 0]), agua = trilha([27.25, 28.55], [0, 1.25]);
+/* A hora vai de 6 (manhã) a 30 (6h do dia seguinte). Entre uma forma e outra o metal está em trânsito; parado, ele escolhe um lado. */
+const HX = trilha([6, 11.4, 12.6, 17.4, 18.6, 30], [24.32, 25.40, 26.56, 27.54, 28.72, 29.60]);
+export const FORMAS = [{ ate: 12, nome: 'ponte', diz: 'uma ponte', porque: 'Alguém precisava atravessar.' }, { ate: 18, nome: 'abrigo', diz: 'um abrigo', porque: 'Começou a chover.' }, { ate: 99, nome: 'barco', diz: 'um barco', porque: 'A água subiu.' }];
+export const formaDaHora = h => FORMAS.find(f => h < f.ate), xDaHora = (h, solta) => HX(solta ? h : h > 11.4 && h < 12 ? 11.4 : h >= 12 && h < 12.6 ? 12.6 : h > 17.4 && h < 18 ? 17.4 : h >= 18 && h < 18.6 ? 18.6 : h);
 /* Passagens da matéria: cada uma com um modo próprio de se desfazer e se refazer */
 const base = { ordem: [.8, .8], eixoA: [0, 1, 0], eixoB: [0, 1, 0], vento: [0, 0, 0], giro: 0, abre: 0, explode: 0, queda: 0, fluxo: 1, freq: .5, lasca: .075, tremor: 0 };
 const P = (a, b, de, ate, m) => ({ a, b, de, ate, ...base, ...m });
@@ -67,8 +77,9 @@ export const PASSAGENS = [
   P('coracao', 'vulto', 15.45, 16.5, { ordem: [.3, 1], explode: 1.2, giro: 2.4, abre: .9, fluxo: .7, freq: .7, lasca: .07, tremor: .03 }),            // montagem por camadas, do chão para cima
   P('vulto', 'porta', 17.25, 18.45, { ordem: [.8, .7], eixoA: [0, 0, -1], eixoB: [0, 1, 0], vento: [0, 2.4, 1.5], fluxo: 1.5, freq: .35, lasca: .10 }), // revoada até o fundo
   P('porta', 'rosto', 19.55, 20.95, { ordem: [.35, .8], eixoB: [0, 0, 1], vento: [0, 1.0, -4], fluxo: 1.5, freq: .35, lasca: .11 }),                 // corredeira pela porta
-  P('rosto', 'helice', 22.85, 24.2, { ordem: [.9, .3], eixoA: [0, -1, .3], giro: 2.6, abre: .5, fluxo: 1.1, freq: .4, lasca: .12 }),
-  P('helice', 'palavra', 26.55, 27.55, { ordem: [.2, .85], eixoB: [1, .2, 0], giro: 0, fluxo: 1.1, freq: .4, lasca: .12 }),
+  P('rosto', 'ponte', 22.85, 24.25, { ordem: [.9, .9], eixoA: [0, -1, .3], eixoB: [Math.cos(PONTE_G), 0, -Math.sin(PONTE_G)], giro: 1.4, abre: .4, fluxo: 1.0, freq: .4, lasca: .12 }),   // cresce de uma parede à outra
+  P('ponte', 'abrigo', 25.45, 26.52, { ordem: [.75, .8], eixoA: [-Math.cos(PONTE_G), 0, Math.sin(PONTE_G)], eixoB: [0, 1, 0], vento: [0, -1.5, 0], fluxo: .8, freq: .45, lasca: .10 }),  // desce com a chuva
+  P('abrigo', 'barco', 27.6, 28.68, { ordem: [.8, .85], eixoA: [0, -1, 0], eixoB: [0, 1, 0], giro: 1.8, abre: .35, fluxo: .7, freq: .55, lasca: .09 }),                                 // o telhado vira casco
 ];
 export function materia(x) {
   let r = null, i = 0; for (; i < PASSAGENS.length; i++) { const p = PASSAGENS[i]; if (x < p.de) break; r = p; }

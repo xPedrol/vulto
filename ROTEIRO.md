@@ -2,7 +2,7 @@
 
 **Conceito em uma frase:** um metal que aceita qualquer forma, contado por quem o encontrou.
 
-**Objetivo e CTA:** a pessoa dá uma ordem ao metal. Escreve uma palavra, os fragmentos a formam, e ela guarda a imagem ("Escrever com o metal", "Montar", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
+**Objetivo e CTA:** a pessoa escolhe a hora e o metal vira o que aquela hora pede. Começa na hora real de quem está vendo ("Ver o que ele é agora", "Voltar para agora", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
 
 **O nome:** vulto é a silhueta que mal se vê, o volume de um corpo e a escultura feita para ser vista de todos os lados ("escultura de vulto").
 
@@ -10,7 +10,7 @@
 
 **Fio condutor:** a mesma matéria. Os mesmos 60 mil fragmentos fazem todas as peças, da primeira à última tela. Nenhum é criado ou apagado: cada um é um triângulo real da superfície, que ganha espessura quando se solta e volta a ser pele quando pousa.
 
-**Motivo gráfico:** a fresta. Uma linha vermelha vertical dentro de uma massa preta. É o contador do carregamento, o vão das letras do logotipo, a luz do portal, o cursor do campo final.
+**Motivo gráfico:** a fresta. Uma linha vermelha vertical dentro de uma massa preta. É o contador do carregamento, o vão das letras do logotipo, a luz do portal, o pegador da régua do dia.
 
 ## Identidade
 
@@ -37,7 +37,7 @@ Peso. As coisas grandes demoram a sair do lugar e param de uma vez. `cubic-bezie
 Nunca se movem: a frase que está sendo lida e os botões.
 
 **Tecnologia visual:** 3D em tempo real (three.js, shaders próprios). Peças e ambientes modelados por código no Blender (`3d/`), luz indireta calculada no Cycles e dividida em grupos que acendem e apagam. Feixe volumétrico com sombra dos fragmentos, piso molhado com reflexo real.
-**Momentos-assinatura:** ver uma única lasca se abrir e mostrar como funciona; segurar o rosto até ele romper; escrever uma palavra e o metal obedecer.
+**Momentos-assinatura:** ver uma única lasca se abrir e mostrar como funciona; segurar o rosto até ele romper; arrastar o dia e ver a ponte virar abrigo e o abrigo virar barco.
 **Som:** pedido no briefing. Todo sintetizado no navegador, ligado ao movimento da matéria. Botão e tecla M.
 
 ## Seções
@@ -49,7 +49,7 @@ Nunca se movem: a frase que está sendo lida e os botões.
 |          figura                |
 | Vulto é um metal programável.  |
 | Ele se desfaz em lascas e volta|
-| na forma que pedir. [Escrever] |
+| no que for preciso. [Ver agora]|
 +--------------------------------+
 ```
 2. **A nuvem.** A figura se desfaz e a câmera atravessa a nuvem de lascas. Três frases, uma de cada vez, em cantos diferentes.
@@ -78,8 +78,17 @@ Nunca se movem: a frase que está sendo lida e os botões.
 |               até a cicatriz.  |
 ```
 6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas, à direita; o texto fica à esquerda. Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
-7. **Um dia de uso.** A câmera sobe o poço, a matéria vira hélice em volta. De manhã, uma ponte; à tarde, um hospital; à noite, um barco. O mesmo metal.
-8. **Escreva uma palavra (final).** O metal começa em "OLÁ". A pessoa escreve, ele monta as letras. Baixar imagem. Rodapé curto.
+7. **Um dia de uso (6,2 telas).** Uma história de três frases, no mesmo poço. De manhã, uma ponte entre as galerias: alguém precisava atravessar. O sol entra inclinado pela claraboia. À tarde, a ponte desce com a chuva e vira abrigo, com bancos e uma lanterna: começou a chover. À noite, o poço alagou e o telhado virou casco: a água subiu. O nível da água, o reflexo e a chuva são reais na cena.
+8. **Agora (final).** A cena vai para a hora de quem está vendo: "Agora são 21h52. Ele é um barco." Uma régua de 24 horas, das 6h às 6h, com a fresta vermelha como pegador. Arrastar o dia muda peça, luz, chuva e água juntas. O metal nunca para no meio: perto das trocas (12h e 18h) ele assenta na forma da hora. Voltar para agora, baixar imagem, rodapé curto.
+```
+|        a forma da hora         |
+| Agora são 21h52.               |
+| Ele é um barco.                |
+| A água subiu.                  |
+| |--|--|--|--|--|--|--#--|--|--||
+| manhã    tarde    noite        |
+| Arraste a hora.  [Baixar imagem]|
+```
 
 ## Interface fixa
 Logotipo à esquerda, som à direita. Mais nada.
@@ -87,8 +96,8 @@ Logotipo à esquerda, som à direita. Mais nada.
 ## Celular, acessibilidade e desempenho
 - Dois conjuntos de peças: 60 mil fragmentos no computador, 22 mil no celular.
 - A qualidade cai sozinha se faltar quadro: resolução, reflexo, passos do feixe.
-- Movimento reduzido: sem rolagem suave, sem balanço de câmera, troca direta entre estados.
-- Sem WebGL 2: uma imagem da própria cena na abertura e todo o texto.
+- Movimento reduzido: sem rolagem suave, sem balanço de câmera, troca direta entre estados, chuva parada como numa foto.
+- Sem WebGL 2: uma imagem da própria cena na abertura e todo o texto. A régua da hora continua funcionando, só com as frases.
 
 ## Restrições
 Nenhum filme, jogo ou marca é citado. Nenhum modelo de terceiros. Aviso de ficção no rodapé.

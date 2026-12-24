@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vulto, metal programável</title>
-<meta name="description" content="Vulto é um metal programável fictício, que se desfaz em lascas de aço e se refaz em outra forma. Desmanche uma estátua, entre em uma lasca e escreva uma palavra em metal.">
-<meta name="claude:search" content="Vulto, experiência 3D interativa sobre um metal programável fictício. Milhares de lascas metálicas formam uma figura velada, um bloco, uma cadeira, uma mão, um coração, uma porta e um rosto, guiados pela rolagem. No fim, a pessoa escreve uma palavra e o metal a forma.">
+<meta name="description" content="Vulto é um metal programável fictício, que se desfaz em lascas de aço e se refaz em outra forma. Desmanche uma estátua, entre em uma lasca e veja o que o metal vira a cada hora do dia.">
+<meta name="claude:search" content="Vulto, experiência 3D interativa sobre um metal programável fictício. Milhares de lascas metálicas formam uma figura velada, um bloco, uma cadeira, uma mão, um coração, uma porta, um rosto, uma ponte, um abrigo e um barco, guiados pela rolagem. No fim, a pessoa escolhe a hora do dia e o metal vira a forma daquela hora.">
 <meta name="theme-color" content="#060607">
-<meta property="og:title" content="Vulto"><meta property="og:description" content="Um metal que se desmancha em lascas e se refaz na forma que você pedir."><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vulto"><meta property="og:description" content="Um metal que se desmancha em lascas e se refaz na forma que for preciso."><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta property="og:locale" content="pt_BR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23060607' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23e3121b' d='M14 5h4v22h-4z'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
@@ -16,7 +16,7 @@
 <script>setTimeout(function(){ if (!window.__ligou) { document.body.classList.remove('carregando'); document.body.classList.add('sem-3d', 'aberto'); } }, 12000);</script>
 </head>
 <body class="carregando">
-<a class="pular" href="#ordem">Ir direto para o fim e escrever uma palavra</a>
+<a class="pular" href="#agora">Ir direto para o fim e escolher a hora</a>
 
 <div id="entrada" role="dialog" aria-label="Entrada">
   <i class="folha esq"></i><i class="folha dir"></i>
@@ -38,7 +38,7 @@
   <section id="salao" data-secao="salao"><div class="camada">
     <h1 class="oculto">Vulto, metal programável</h1>
     <img class="poster" src="img/poster-salao.jpg" alt="Salão de concreto com a palavra Vulto suspensa e uma figura velada de metal sob um feixe vermelho" loading="lazy">
-    <div class="fala abre" data-p="-1,.42"><p class="frase">Vulto é um metal programável. <br>Ele se desfaz em lascas <br>e volta na forma que você pedir.</p><a class="botao" href="#ordem"><span>Escrever com o metal</span></a></div>
+    <div class="fala abre" data-p="-1,.42"><p class="frase">Vulto é um metal programável. <br>Ele se desfaz em lascas <br>e volta na forma que for preciso.</p><a class="botao" href="#agora"><span>Ver o que ele é agora</span></a></div>
     <p class="desca" data-p="-1,.18" aria-hidden="true"><i></i>Role para desmanchar</p>
   </div></section>
 
@@ -50,8 +50,8 @@
 
   <section id="grao" data-secao="grao"><div class="camada">
     <h2 class="fala gigante d" data-x="6.12,6.99"><b>Uma delas.</b></h2>
-    <p class="fala gigante l" data-x="7.12,7.95"><b>Todas têm</b><b>o mesmo mapa.</b></p>
-    <div class="fala texto e" data-x="7.2,7.95"><p>Quando a ordem chega, cada lasca vai para o seu lugar.</p></div>
+    <p class="fala gigante l" data-x="7.12,8.12"><b>Todas têm</b><b>o mesmo mapa.</b></p>
+    <div class="fala texto e" data-x="7.45,8.12"><p>Quando a ordem chega, cada lasca vai para o seu lugar.</p></div>
   </div></section>
 
   <section id="mergulho" data-secao="mergulho"><div class="camada">
@@ -81,19 +81,20 @@
   </div></section>
 
   <section id="depois" data-secao="depois"><div class="camada">
-    <p class="fala gigante h" data-x="23.55,24.35"><b>De manhã,</b><b>uma ponte.</b></p>
-    <p class="fala gigante i" data-x="24.45,25.25"><b>À tarde,</b><b>um hospital.</b></p>
-    <p class="fala gigante j" data-x="25.35,26.15"><b>À noite,</b><b>um barco.</b></p>
-    <p class="fala gigante k" data-x="26.2,26.95"><b>O mesmo metal.</b></p>
+    <h2 class="oculto">Um dia de uso</h2>
+    <div class="fala peca dia24 esq" data-x="24.2,25.55"><h3 class="gigante"><b>De manhã,</b><b>uma ponte.</b></h3><p>Alguém precisava atravessar.</p></div>
+    <div class="fala peca dia24 dir" data-x="26.35,27.7"><h3 class="gigante"><b>À tarde,</b><b>um abrigo.</b></h3><p>Começou a chover.</p></div>
+    <div class="fala peca dia24 esq" data-x="28.5,29.3"><h3 class="gigante"><b>À noite,</b><b>um barco.</b></h3><p>A água subiu.</p></div>
   </div></section>
 
-  <section id="ordem" data-secao="ordem" tabindex="-1"><div class="camada">
-    <div class="fala fecho" data-x="27.35,99"><form id="pedido" autocomplete="off">
-      <label for="palavra">Escreva uma palavra.</label>
-      <div class="linha"><input id="palavra" name="palavra" type="text" maxlength="10" placeholder="até 10 letras" aria-describedby="ajuda" spellcheck="false" autocapitalize="characters" enterkeyhint="go"><button class="botao" type="submit"><span>Montar</span></button><button class="botao quieto" id="guardar" type="button" hidden><span>Baixar imagem</span></button></div>
-      <p id="resposta" role="status" aria-live="polite"><span id="ajuda">O metal monta as letras na hora.</span></p>
-    </form>
-    <footer>Vulto é um projeto fictício. Este metal ainda não existe.</footer></div>
+  <section id="agora" data-secao="agora" tabindex="-1"><div class="camada">
+    <div class="fala fecho" data-x="29.45,99">
+      <h2 class="dizer"><span id="quando">De manhã,</span> <span id="que">ele é uma ponte.</span></h2>
+      <p id="porque">Alguém precisava atravessar.</p>
+      <div class="regua"><input id="hora" type="range" min="6" max="30" step=".25" value="6" aria-label="Hora do dia"><i aria-hidden="true"></i><div class="turnos" aria-hidden="true"><span>manhã</span><span>tarde</span><span>noite</span></div></div>
+      <div class="linha"><p class="dica">Arraste a hora. O metal muda com ela.</p><button class="botao quieto" id="voltar-agora" type="button" hidden><span>Voltar para agora</span></button><button class="botao quieto" id="guardar" type="button"><span>Baixar imagem</span></button></div>
+      <footer>Vulto é um projeto fictício. Este metal ainda não existe.</footer>
+    </div>
   </div></section>
 </main>
 </body>
