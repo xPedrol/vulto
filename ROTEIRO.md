@@ -2,7 +2,7 @@
 
 **Conceito em uma frase:** um metal que aceita qualquer forma, contado por quem o encontrou.
 
-**Objetivo e CTA:** a pessoa escolhe a hora e o metal vira o que aquela hora pede. Começa na hora real de quem está vendo ("Ver o que ele é agora", "Voltar para agora", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
+**Objetivo e CTA:** a pessoa escolhe a hora e o metal vira o que aquela hora pede. Começa na hora real de quem está vendo ("Ver a forma de agora", "Voltar para agora", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
 
 **O nome:** vulto é a silhueta que mal se vê, o volume de um corpo e a escultura feita para ser vista de todos os lados ("escultura de vulto").
 
@@ -25,7 +25,7 @@
 
 - **Logotipo próprio:** cinco monólitos quase cheios, cada letra aberta só por frestas. Existe em SVG e em concreto, com quase oito metros de altura.
 - **Tipo:** Anybody (largura variável de 50 a 150, peso até 900) nos títulos: a letra se comprime e se alarga, como o metal. Instrument Sans condensada no texto.
-- **Voz:** clara e concreta. Frase curta que diz o que é, o que aconteceu ou como funciona. Quem chega sem contexto entende na primeira leitura.
+- **Voz:** frase curta e concreta. Onde o texto explica (a abertura e a lasca por dentro), diz o que é e como funciona. Onde o metal muda de forma, a cena mostra a forma e o texto conta o que aconteceu em volta, sem nomeá-la: "Passou a noite sozinho. De manhã, ouvimos batidas." Nada de "ele é" ou "virou". A descrição direta existe só para leitor de tela e para a versão sem 3D (classe `cena`).
 - **Trocado na revisão contra o genérico:** saíram a fonte condensada alta (já usada em dois projetos), a mono "de laboratório", os rótulos com numeração, as partículas de luz e a esfera de metal líquido.
 
 ## Linguagem de movimento
@@ -54,11 +54,11 @@ Nunca se movem: a frase que está sendo lida e os botões.
 ```
 2. **A nuvem.** A figura se desfaz e a câmera atravessa a nuvem de lascas. Três frases, uma de cada vez, em cantos diferentes.
 ```
-| ISTO ERA                       |
-| UMA ESTÁTUA.                   |
-|                  AGORA SÃO     |
-|              MILHARES DE LASCAS|
-| CADA UMA SABE VOLTAR.          |
+| HAVIA ALGUÉM                   |
+| AQUI.                          |
+|                        NINGUÉM |
+|                    FOI EMBORA. |
+| CADA LASCA SABE VOLTAR.        |
 ```
 3. **Uma delas.** Uma lasca sai da nuvem e se aproxima girando, até ocupar a tela.
 4. **Dentro da lasca (8,8 telas).** A emenda em Y acende e o triângulo se abre. Tudo cabe nele: a antena deitada em volta dos anéis, um ímã em cada ponta, o núcleo no meio. Cada peça mostra o que faz enquanto o texto diz em uma frase. Peça de um lado, texto do outro.
@@ -74,17 +74,17 @@ Nunca se movem: a frase que está sendo lida e os botões.
 ```
 |  DIA 40 (luz na parede)        |
 |        mão, 4 m                |
-|               O metal copiou   |
-|               até a cicatriz.  |
+|       Um técnico encostou nele |
+|       sem luva. O metal copiou |
+|       até a cicatriz.          |
 ```
-6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas, à direita; o texto fica à esquerda. Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
-7. **Um dia de uso (6,2 telas).** Uma história de três frases, no mesmo poço. De manhã, uma ponte entre as galerias: alguém precisava atravessar. O sol entra inclinado pela claraboia. À tarde, a ponte desce com a chuva e vira abrigo, com bancos e uma lanterna: começou a chover. À noite, o poço alagou e o telhado virou casco: a água subiu. O nível da água, o reflexo e a chuva são reais na cena.
-8. **Agora (final).** A cena vai para a hora de quem está vendo: "Agora são 21h52. Ele é um barco." Uma régua de 24 horas, das 6h às 6h, com a fresta vermelha como pegador. Arrastar o dia muda peça, luz, chuva e água juntas. O metal nunca para no meio: perto das trocas (12h e 18h) ele assenta na forma da hora. Voltar para agora, baixar imagem, rodapé curto.
+6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas, à direita; à esquerda, "Lembra alguém?". Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
+7. **Um dia de uso (6,2 telas).** Uma história de três frases, no mesmo poço, contada pelo que faltava. "De manhã, faltava chão": uma ponte entre as galerias, com o sol entrando inclinado pela claraboia. "À tarde, faltava teto": a ponte desce com a chuva e vira abrigo, com bancos e uma lanterna. "À noite, sobrava água": o poço alagou e o telhado virou casco. O nível da água, o reflexo e a chuva são reais na cena.
+8. **Agora (final).** A cena vai para a hora de quem está vendo: "Agora, 21h52. Já não dá pé." O texto nunca diz a forma, porque a imagem já mostra: é o que alguém falaria ali ("Não olhe para baixo." na ponte, "Cabe mais um." no abrigo). Uma régua de 24 horas, das 6h às 6h, com a fresta vermelha como pegador. Arrastar o dia muda peça, luz, chuva e água juntas. O metal nunca para no meio: perto das trocas (12h e 18h) ele assenta na forma da hora. Voltar para agora, baixar imagem, rodapé curto.
 ```
 |        a forma da hora         |
-| Agora são 21h52.               |
-| Ele é um barco.                |
-| A água subiu.                  |
+| Agora, 21h52.                  |
+| Já não dá pé.                  |
 | |--|--|--|--|--|--|--#--|--|--||
 | manhã    tarde    noite        |
 | Arraste a hora.  [Baixar imagem]|

@@ -30,6 +30,7 @@ Não há instalação nem compilação. Para publicar, basta copiar `index.html`
 | `js/cenario.js` | salão, silo, reflexo do piso |
 | `js/pos.js` | feixe volumétrico, foco, brilho, cor final |
 | `js/som.js` | som sintetizado |
+| `js/toque.js` | a marca do cursor na pele do metal: pinta o caminho e esfria aos poucos |
 | `js/hora.js` | o final: a hora escolhida decide a forma |
 | `3d/` | código que esculpe as peças e assa a luz no Blender |
 

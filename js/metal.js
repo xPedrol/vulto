@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { empacotar, octa } from './carga.js';
 import { sorteio } from './util.js';
+import { PEGADA } from './toque.js';
 const LARG = 512, AMOSTRA = 1500;
 
 export function forma(p, extra = {}) {   // peça -> textura de inteiros (3 cantos por fragmento)
@@ -36,8 +37,8 @@ export function enxame(nome, nt, fn, lado = .05) {
 const VERT_DECL = /* glsl */`
 uniform highp usampler2D uTA, uTB; uniform mat4 uMA, uMB; uniform vec4 uN; /* nA, nB, total, - */
 uniform float uT, uTempo, uLasca, uFluxo, uFreq, uGiro, uAbre, uExplode, uQueda, uSolto, uEstouro, uTremor, uBuraco, uRompe;
-uniform vec2 uSoltos, uOrdem; uniform vec3 uVento, uCentro, uEixoA, uEixoB, uCentroB, uBuracoC, uRompeC; uniform vec4 uFaixa; uniform vec3 uRaioO, uRaioD, uRaioC; uniform vec4 uToque; /* raio, força, -, - */
-uniform vec4 uRastro[4]; uniform float uOnda, uEscA, uEscB, uBate; uniform vec4 uLente;
+uniform vec2 uSoltos, uOrdem; uniform vec3 uVento, uCentro, uEixoA, uEixoB, uCentroB, uBuracoC, uRompeC; uniform vec4 uFaixa; uniform vec3 uRaioC; uniform sampler2D uPegada; uniform mat4 uTela; uniform vec2 uTelaC; /* marca do cursor, câmera principal, centro da peça na tela */
+uniform float uAltura, uOnda, uEscA, uEscB, uBate; uniform vec4 uLente;
 attribute vec4 canto; /* indice do canto, 0 topo 1 fundo, face (0 topo, 1 fundo, 2..4 lados), - */
 attribute vec3 bari;
 varying vec3 vRest, vBari, vRestN; varying vec4 vInfo; /* solto, oclusão, curvatura, calor */ varying vec2 vLado; flat varying vec3 vPlano; varying float vH;
@@ -73,9 +74,9 @@ void metal(out vec3 P, out vec3 N){
   c += e*uTremor*(vec3(h.x, h.y, h.z)-.5)*sin(uTempo*31.+h.w*40.);
   /* nada gruda na lente */
   { vec3 v = c-uLente.xyz; float d = length(v); float k = smoothstep(uLente.w, uLente.w*.25, d)*e; vec3 pl = v-uRaioC*dot(v, uRaioC); c += normalize(pl+(h.xyz-.5)*.1)*k*uLente.w*1.1; }
-  /* toque do cursor: a pele se abre em escamas perto do raio */
+  /* toque do cursor: a pele se abre em escamas onde ele passou (js/toque.js) */
   vec3 g = mix(gA, gB, step(.5, m)), nn = mix(nA, nB, step(.5, m)); float l = 0.;
-  { vec3 v = g-uRaioO; float s = max(dot(v, uRaioD), 0.); float d = length(v-uRaioD*s); l = exp(-d*d/(uToque.x*uToque.x))*uToque.y; for (int i = 0; i < 4; i++) { float q = length(g-uRastro[i].xyz); l = max(l, exp(-q*q/(uToque.x*uToque.x*1.6))*uRastro[i].w); } }
+  { vec4 s = uTela*vec4(g, 1.); if (s.w > 0.) l = textureLod(uPegada, (s.xy/s.w-uTelaC)/${(2 * PEGADA).toFixed(1)}+.5, 0.).r; }
   float onda = fract(uOnda), fx = mix((dot(gA, uEixoA)-uFaixa.x)/(uFaixa.y-uFaixa.x)+mancha*.12, (dot(gB, uEixoB)-uFaixa.z)/(uFaixa.w-uFaixa.z)+manchaB*.12, step(.5, m)); l = max(l, exp(-pow((fx-onda*2.2+.5)*16., 2.))*.13*step(.5, uOnda)*(1.-e));
   /* rompimento: segurar abre tudo a partir do ponto tocado */
   float re = uRompe*(1.35+.35*h.w)-length(g-uRompeC)*.60/uEstouro-h.y*.26+mix(mancha, manchaB, step(.5, m))*.35*uRompe; re = smoothstep(0., .75, re); /* a direção sai da face inteira: com a normal de cada canto, a lasca estica */
@@ -88,7 +89,7 @@ void metal(out vec3 P, out vec3 N){
   /* porta: o vão se abre de dentro para fora */
   if (uBuraco > 0.) { vec2 q = c.xy-uBuracoC.xy; q.y *= .62; float d = length(q), k = smoothstep(uBuraco+.5, uBuraco-.9, d+h.x*.8)*(1.-m); c.xy += normalize(q+.001)*k*(uBuraco-d+.9+h.y*1.6)*vec2(1., 1.2); c.z += k*(h.z-.35)*2.4; e = max(e, k); }
   float s = max(max(e, re), min(l*1.15, 1.)*.75);
-  c += nn*l*(.10+.55*h.w)*uToque.z*(1.-e);
+  c += nn*l*(.10+.55*h.w)*uAltura*(1.-e);
   /* corpo da lasca */
   vec3 A = mix(a0, a1, m)-mix(gA, gB, m), B = mix(b0, b1, m)-mix(gA, gB, m), C = mix(c0, c1, m)-mix(gA, gB, m); float k3 = max(e, re);
   if (k3 > .001) { float tam = miudo*uLasca*(.34+.5*h.z+1.7*pow(h.w, 8.)); A = mix(A, normalize(A+1e-6)*tam, k3); B = mix(B, normalize(B+1e-6)*tam, k3); C = mix(C, normalize(C+1e-6)*tam, k3); }
@@ -116,10 +117,10 @@ export function criarMetal(N, texMetal, opc = {}) {
   const V3 = THREE.Vector3, U = {
     uTA: { value: null }, uTB: { value: null }, uMA: { value: new THREE.Matrix4() }, uMB: { value: new THREE.Matrix4() }, uN: { value: new THREE.Vector4(1, 1, N, 0) },
     uSoltos: { value: new THREE.Vector2() }, uOrdem: { value: new THREE.Vector2(.8, .8) }, uVento: { value: new V3() }, uCentro: { value: new V3() }, uCentroB: { value: new V3() }, uEixoA: { value: new V3(0, 1, 0) }, uEixoB: { value: new V3(0, 1, 0) }, uFaixa: { value: new THREE.Vector4(0, 6, 0, 6) },
-    uRaioO: { value: new V3(0, 0, 1e4) }, uRaioD: { value: new V3(0, 0, 1) }, uRaioC: { value: new V3(0, 0, 1) }, uLente: { value: new THREE.Vector4(0, 0, 0, 1.9) }, uToque: { value: new THREE.Vector4(.6, 0, 1, 0) }, uRastro: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1e4, 0)) }, uBuracoC: { value: new V3() }, uRompeC: { value: new V3() },
+    uRaioC: { value: new V3(0, 0, 1) }, uLente: { value: new THREE.Vector4(0, 0, 0, 1.9) }, uPegada: { value: null }, uTela: { value: new THREE.Matrix4() }, uTelaC: { value: new THREE.Vector2() }, uBuracoC: { value: new V3() }, uRompeC: { value: new V3() },
     uMetal: { value: texMetal }, uCalorCor: { value: new THREE.Color(1, .035, .02) },
   };
-  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uEscT: .55, uSujo: 1, uSemSombra: 0 })) U[k] = { value: v };
+  for (const [k, v] of Object.entries({ uT: 0, uTempo: 0, uLasca: .07, uFluxo: 1, uFreq: .5, uGiro: 0, uAbre: 0, uExplode: 0, uQueda: 0, uSolto: 0, uEstouro: 1, uTremor: 0, uBuraco: 0, uRompe: 0, uAltura: 1, uOnda: 0, uEscA: 1, uEscB: 1, uBate: 0, uCalor: 1, uEscT: .55, uSujo: 1, uSemSombra: 0 })) U[k] = { value: v };
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .4, side: THREE.FrontSide }); mat.envMapIntensity = 1;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);

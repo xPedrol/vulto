@@ -63,7 +63,8 @@ export function camera(x, o = {}) { for (let i = 1; i < 16; i++) o[NOMES[i]] = T
 export const PONTE_G = 0, SOL = trilha([22.9, 24.3, 25.4, 26.2, 31], [0, -.24, -.10, 0, 0]), chuva = trilha([25.3, 26.2, 27.7, 28.6], [0, 1, 1, 0]), agua = trilha([27.25, 28.55], [0, 1.25]);
 /* A hora vai de 6 (manhã) a 30 (6h do dia seguinte). Entre uma forma e outra o metal está em trânsito; parado, ele escolhe um lado. */
 const HX = trilha([6, 11.4, 12.6, 17.4, 18.6, 30], [24.32, 25.40, 26.56, 27.54, 28.72, 29.60]);
-export const FORMAS = [{ ate: 12, nome: 'ponte', diz: 'uma ponte', porque: 'Alguém precisava atravessar.' }, { ate: 18, nome: 'abrigo', diz: 'um abrigo', porque: 'Começou a chover.' }, { ate: 99, nome: 'barco', diz: 'um barco', porque: 'A água subiu.' }];
+/* fala: o que alguém diria ali. A imagem mostra a forma, o texto não a nomeia; "um" é só para quem não vê a cena. */
+export const FORMAS = [{ ate: 12, nome: 'ponte', um: 'uma ponte', fala: 'Não olhe para baixo.' }, { ate: 18, nome: 'abrigo', um: 'um abrigo', fala: 'Cabe mais um.' }, { ate: 99, nome: 'barco', um: 'um barco', fala: 'Já não dá pé.' }];
 export const formaDaHora = h => FORMAS.find(f => h < f.ate), xDaHora = (h, solta) => HX(solta ? h : h > 11.4 && h < 12 ? 11.4 : h >= 12 && h < 12.6 ? 12.6 : h > 17.4 && h < 18 ? 17.4 : h >= 18 && h < 18.6 ? 18.6 : h);
 /* Passagens da matéria: cada uma com um modo próprio de se desfazer e se refazer */
 const base = { ordem: [.8, .8], eixoA: [0, 1, 0], eixoB: [0, 1, 0], vento: [0, 0, 0], giro: 0, abre: 0, explode: 0, queda: 0, fluxo: 1, freq: .5, lasca: .075, tremor: 0 };

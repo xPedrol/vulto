@@ -9,11 +9,11 @@ const FIM = 30 - 1 / 60;   // 5h59: às 6h já é manhã de novo
 let ligada = false;
 export function ligarHora() {
   if (ligada) return; ligada = true;
-  const barra = $('#hora'), quando = $('#quando'), que = $('#que'), porque = $('#porque'), volta = $('#voltar-agora');
+  const barra = $('#hora'), quando = $('#quando'), que = $('#que'), forma = $('#forma'), volta = $('#voltar-agora');
   const por = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   function mostrar() {
-    const t = escrita(HORA.v), f = formaDaHora(HORA.v), uma = /^[01]h/.test(t);
-    por(quando, HORA.tocada ? `${uma ? 'À' : 'Às'} ${t},` : `Agora ${uma ? 'é' : 'são'} ${t}.`); por(que, `${HORA.tocada ? 'ele é' : 'Ele é'} ${f.diz}.`); por(porque, f.porque);
+    const t = escrita(HORA.v), f = formaDaHora(HORA.v);
+    por(quando, HORA.tocada ? `${t}.` : `Agora, ${t}.`); por(que, f.fala); por(forma, `O metal virou ${f.um}.`);
     barra.style.setProperty('--h', ((HORA.v - 6) / 24).toFixed(4)); barra.setAttribute('aria-valuetext', `${t}, ${f.nome}`); if (!HORA.tocada) barra.value = HORA.v; volta.hidden = !HORA.tocada;
   }
   barra.addEventListener('input', () => { HORA.v = Math.min(FIM, +barra.value); HORA.tocada = true; mostrar(); });
