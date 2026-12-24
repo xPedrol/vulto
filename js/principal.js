@@ -103,7 +103,7 @@ async function montar() {
   /* No fim, de vez em quando a luz falha por PANE segundos; os olhos abrem DESPERTA segundos depois. É só aí que dá para ver quem está embaixo do véu. */
   let proxima = 1.8, chaves = 0, acesaAntes = false, faseE = 0; const PANE = 4.8, DESPERTA = .85; function pane(x, dt) {
     if (calmo || x < FECHO || abertura < 0) { proxima = 1.8; return 0; } proxima -= dt; if (proxima > 0) return 0; const p = -proxima, antes = p - dt;
-    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 5 + Math.random() * 3; return 0; }
+    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 8 + Math.random() * 4; return 0; }
     return p < .07 ? .6 : p < .2 ? .1 : p < PANE ? 1 : 1 - suave(PANE, PANE + .1, p);   // engasga uma vez, apaga, volta
   }
   function quadro(dt, r, agora) {
