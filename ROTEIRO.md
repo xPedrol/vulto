@@ -87,7 +87,7 @@ Nunca se movem: a frase que está sendo lida e os botões.
 |                         /      |
 |                        /       |
 ```
-8. **A volta (última, 3,9 telas).** Os olhos fecham e o rosto se solta em brasas, que passam por quem está vendo. "Hora de voltar." A câmera vira com elas e atravessa a porta no escuro. O feixe acende no salão, e as mesmas lascas remontam a figura velada no pedestal, dos pés à cabeça. A câmera recua até o quadro exato da abertura: "Ainda tem alguém aqui." responde ao "Havia alguém aqui." do começo. De vez em quando a luz falha por uns dois segundos, e só aí dá para ver os olhos embaixo do véu. "Voltar ao início" recomeça sem corte, porque o último quadro é igual ao primeiro.
+8. **A volta (última, 3,9 telas).** Os olhos fecham e o rosto se solta em brasas, que passam por quem está vendo. "Hora de voltar." A câmera vira com elas e atravessa a porta no escuro. O feixe acende no salão, e as mesmas lascas remontam a figura velada no pedestal, dos pés à cabeça. A câmera recua até o quadro exato da abertura: "Ainda tem alguém aqui." responde ao "Havia alguém aqui." do começo. A cada 5 a 8 segundos de luz, ela falha por quase cinco: primeiro o escuro inteiro, depois os olhos embaixo do véu, que só aparecem aí. "Voltar ao início" recomeça sem corte, porque o último quadro é igual ao primeiro.
 ```
 |   V  U  L  T  O                |
 |          |feixe|               |

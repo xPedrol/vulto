@@ -8,13 +8,16 @@ float h1(float n){ return fract(sin(n*91.7)*43758.5); } float ru(float x){ float
 void main(){
   float u = (vO.x+1.5)/3.; if (u <= 0. || u >= 1.) discard;
   float baixo = -.34-.60*sin(3.14159*pow(u, .9))+.34*u, cima = baixo+uAbre*.90*pow(sin(3.14159*pow(u, 1.12)), .66);   /* canto de fora mais alto; pálpebra pesada */
-  float px = fwidth(vO.y)*1.2+.012, dentro = smoothstep(0., px, vO.y-baixo)*smoothstep(0., px, cima-vO.y); if (dentro <= 0.) discard;
+  float fw = fwidth(vO.y), longe = smoothstep(.10, .24, fw), px = fw*1.2+.012, dentro = smoothstep(0., px, vO.y-baixo)*smoothstep(0., px, cima-vO.y); if (dentro <= 0. && longe <= 0.) discard;
   vec2 c = vec2(.02+uOlhar.x*uLado*.46, -.36+uOlhar.y*.16), d = vO-c; float r = length(d), a = atan(d.y, d.x), R = .60;
   float fibra = ru(a*9.+4.)*.55+ru(a*23.+r*3.)*.45, iris = smoothstep(R, R-.16, r), pup = smoothstep(uPupila-.02, uPupila+.05, r), k = clamp((r-uPupila)/(R-uPupila), 0., 1.);
   vec3 cor = mix(vec3(1., .055, .018), vec3(.75, .006, .006), smoothstep(.0, .6, k))*(.45+1.1*fibra)*mix(1.35, .42, k*k)*pup;
   vec3 branco = vec3(.085, .001, .001)*(.15+.85*smoothstep(1.3, .4, length(vO-vec2(.05, -.35))))*(.75+.5*ru(vO.x*5.+vO.y*9.));
   float sombra = smoothstep(0., .34, cima-vO.y)*.75+.25;   /* a pálpebra de cima faz sombra no olho */
-  gl_FragColor = vec4(mix(branco, cor*2.5, iris)*sombra*uForca*dentro, dentro); }`;
+  vec3 perto = mix(branco, cor*2.5, iris)*sombra*dentro;
+  /* de longe a fresta fica menor que um pixel e o olho sumiria conforme o olhar: vira uma brasa alongada */
+  vec2 b = (vO-vec2(c.x*.6, -.3))/vec2(.60, .36); vec3 brasa = vec3(.38, .0053, .0046)*exp(-dot(b, b))*smoothstep(0., .8, uAbre);
+  gl_FragColor = vec4(mix(perto, brasa, longe)*uForca, 1.); }`;
 export class Olhos {
   /* centro e tamanho no espaço da peça; dx: metade da distância entre os dois */
   constructor({ dx, y, z, escala = 1, forca = 1 }) {

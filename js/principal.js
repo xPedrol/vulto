@@ -55,7 +55,7 @@ async function montar() {
   const feixe = new THREE.SpotLight(0xff0000, 1, 0, .1, .4, 0); feixe.castShadow = true; feixe.shadow.mapSize.set(q.sombra, q.sombra); feixe.shadow.bias = -.0006; feixe.shadow.normalBias = .02; feixe.shadow.radius = 1.6; cena.add(feixe, feixe.target);
   const frio = new THREE.DirectionalLight(0xcfe2ff, 1), fundo = new THREE.DirectionalLight(0xff1008, 1); frio.position.set(-.55, .7, .6); cena.add(frio, frio.target, fundo, fundo.target);
   /* os olhos: no rosto do poço, e sob o véu da figura no fim. */
-  const olhosR = new Olhos({ dx: 3.2, y: 0, z: 8.3 }), olhosV = new Olhos({ dx: .47, y: 16.8, z: 1.55, escala: .29, forca: 46 }); cena.add(olhosR.grupo, olhosV.grupo);
+  const olhosR = new Olhos({ dx: 3.2, y: 0, z: 8.3 }), olhosV = new Olhos({ dx: .58, y: 16.8, z: 1.55, escala: .29, forca: 46 }); cena.add(olhosR.grupo, olhosV.grupo);
   const pos = new Pos(R, q), esp = new Espelho(4, 4), CU = cen.U, VU = pos.mVol.uniforms, FU = pos.mFim.uniforms;
 
   /* ambiente refletido: o próprio lugar, com três cartões de luz como num estúdio */
@@ -100,15 +100,15 @@ async function montar() {
   const caixaT = new THREE.Box3(), faixa = (f, e) => { caixaT.min.set(...f.lo); caixaT.max.set(...f.hi); caixaT.applyMatrix4(f.m); let mn = 1e9, mx = -1e9; for (let i = 0; i < 8; i++) { const v = (i & 1 ? caixaT.max.x : caixaT.min.x) * e[0] + (i & 2 ? caixaT.max.y : caixaT.min.y) * e[1] + (i & 4 ? caixaT.max.z : caixaT.min.z) * e[2]; mn = Math.min(mn, v); mx = Math.max(mx, v); } return [mn, mx + 1e-3]; };
   const centro = (f, o) => { caixaT.min.set(...f.lo); caixaT.max.set(...f.hi); return caixaT.applyMatrix4(f.m).getCenter(o); };
   function ligarFormas(A, B, p) { U.uTA.value = A.tex; U.uTB.value = B.tex; U.uN.value.set(A.nt, B.nt, N, 0); U.uMA.value.copy(A.m); U.uMB.value.copy(B.m); U.uEscA.value = A.escala; U.uEscB.value = B.escala; U.uSoltos.value.set(A.solto, B.solto); U.uOrdem.value.set(...p.ordem); U.uEixoA.value.set(...p.eixoA); U.uEixoB.value.set(...p.eixoB); const f1 = faixa(A, p.eixoA), f2 = faixa(B, p.eixoB); U.uFaixa.value.set(f1[0], f1[1], f2[0], f2[1]); centro(A, U.uCentro.value); centro(B, U.uCentroB.value); U.uVento.value.set(...p.vento); for (const [k, u] of [['giro', 'uGiro'], ['abre', 'uAbre'], ['explode', 'uExplode'], ['queda', 'uQueda'], ['fluxo', 'uFluxo'], ['freq', 'uFreq'], ['lasca', 'uLasca'], ['tremor', 'uTremor']]) U[u].value = p[k]; }
-  /* No fim, de vez em quando a luz falha por um instante. É só aí que dá para ver quem está embaixo do véu. */
-  let proxima = 1.8, chaves = 0, acesaAntes = false, faseE = 0; const PANE = 2.3; function pane(x, dt) {
+  /* No fim, de vez em quando a luz falha por PANE segundos; os olhos abrem DESPERTA segundos depois. É só aí que dá para ver quem está embaixo do véu. */
+  let proxima = 1.8, chaves = 0, acesaAntes = false, faseE = 0; const PANE = 4.8, DESPERTA = .85; function pane(x, dt) {
     if (calmo || x < FECHO || abertura < 0) { proxima = 1.8; return 0; } proxima -= dt; if (proxima > 0) return 0; const p = -proxima, antes = p - dt;
-    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 8 + Math.random() * 6; return 0; }
+    if (antes <= .2 && p > .2) som.baque(.45, 1.5); if (antes <= PANE && p > PANE) { som.baque(.6, .8); som.estalo(2, .7); } if (p > PANE + .12) { proxima = 5 + Math.random() * 3; return 0; }
     return p < .07 ? .6 : p < .2 ? .1 : p < PANE ? 1 : 1 - suave(PANE, PANE + .1, p);   // engasga uma vez, apaga, volta
   }
   function quadro(dt, r, agora) {
     const u = clamp(r - MERGULHO, 0, DURA), x = r <= MERGULHO ? r : Math.max(MERGULHO, r - DURA), dentro = u > 0 && u < DURA; uAtual = u;
-    xAtual = x; T += dt; nq++; camera(x, S); luzes(x, LZ); const falta = pane(x, dt), acordaV = falta > .9 && -proxima > .34 && -proxima < PANE - .12, lampada = S.frio; S.frio *= LZ.frio * (1 - falta); S.fundo *= LZ.fundo * (1 - falta); S.feixe *= LZ.feixe * (1 - falta); const escuro = Math.max(LZ.escuro, falta), pen = dentro ? suave(.3, 1.3, u) : 0;
+    xAtual = x; T += dt; nq++; camera(x, S); luzes(x, LZ); const falta = pane(x, dt), acordaV = falta > .9 && -proxima > DESPERTA && -proxima < PANE - .2, lampada = S.frio; S.frio *= LZ.frio * (1 - falta); S.fundo *= LZ.fundo * (1 - falta); S.feixe *= LZ.feixe * (1 - falta); const escuro = Math.max(LZ.escuro, falta), pen = dentro ? suave(.3, 1.3, u) : 0;
     if (dentro) { rumo(u, M); S.cx = HE.x + M.cx; S.cy = HE.y + M.cy; S.cz = HE.z + M.cz; S.ax = HE.x + M.ax; S.ay = HE.y + M.ay; S.az = HE.z + M.az; S.fov = M.fov; S.feixe = M.feixe; S.frio = M.frio; S.fundo = M.fundo; S.raio = M.raio; S.foco = M.foco; S.nevoa = lerp(.014, .008, pen); const kb = suave(7.9, 8.4, u); if (kb > 0) { bico.copy(las.alvoFinal).applyQuaternion(las.grupo.quaternion).multiplyScalar(kb); S.cx += bico.x; S.cy += bico.y; S.cz += bico.z; S.ax += bico.x; S.ay += bico.y; S.az += bico.z; } } else if (u >= DURA && !calmo) S.cz += 3.5 * (1 - clamp((x - MERGULHO) / .8)) ** 3;   /* sai do ponto vermelho ainda avançando, e vai parando */ const poco = S.cz < -29.6; posar(x);
     /* matéria */
     const { p, t } = materia(x), A = F[p.a], B = F[p.b];
