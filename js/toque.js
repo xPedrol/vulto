@@ -2,7 +2,7 @@
    e cada ponto sobe e esfria no próprio tempo. Assim, por mais rápido que o mouse passe, a pele sempre assenta aos poucos.
    O mapa anda junto com a peça (é centrado nela), para a marca não escorregar quando a câmera respira. */
 import * as THREE from 'three';
-const L = 160, A = 96, VAO = 1.5, SOBE = 18, ESFRIA = 4.6;   // células; quanto da tela cobre para cada lado do centro da peça; por segundo
+const L = 160, A = 96, VAO = 1.5, SOBE = 30, ESFRIA = 12;   // células; quanto da tela cobre para cada lado do centro da peça; por segundo
 export class Toque {
   constructor() {
     this.alvo = new Float32Array(L * A); this.pele = new Float32Array(L * A); this.meio = new Uint16Array(L * A); this.antes = null; this.quieto = true;
