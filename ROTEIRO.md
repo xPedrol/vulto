@@ -1,8 +1,8 @@
 # Vulto: roteiro
 
-**Conceito em uma frase:** um metal que aceita qualquer forma, contado por quem o encontrou.
+**Conceito em uma frase:** os registros de 212 dias de testes mostram como um metal programável começou a agir por conta própria.
 
-**Objetivo e CTA:** a pessoa chega perto, desmancha, entra, e no fim descobre que quem observava era ele ("Chegar mais perto", "Voltar ao início", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
+**Objetivo e CTA:** a pessoa chega perto, desmancha, entra, e no fim descobre que o metal voltou sem receber um comando ("Chegar mais perto", "Voltar ao início", "Baixar imagem"). Nada é enviado. Tecnologia fictícia.
 
 **O nome:** vulto é a silhueta que mal se vê, o volume de um corpo e a escultura feita para ser vista de todos os lados ("escultura de vulto").
 
@@ -25,7 +25,7 @@
 
 - **Logotipo próprio:** cinco monólitos quase cheios, cada letra aberta só por frestas. Existe em SVG e em concreto, com quase oito metros de altura.
 - **Tipo:** Anybody (largura variável de 50 a 150, peso até 900) nos títulos: a letra se comprime e se alarga, como o metal. Instrument Sans condensada no texto.
-- **Voz:** frase curta e concreta. Onde o texto explica (a abertura e a lasca por dentro), diz o que é e como funciona. Onde o metal muda de forma, a cena mostra a forma e o texto conta o que aconteceu em volta, sem nomeá-la: "Passou a noite sozinho. De manhã, ouvimos batidas." Nada de "ele é" ou "virou". A descrição direta existe só para leitor de tela e para a versão sem 3D (classe `cena`).
+- **Voz:** Tom documental e impessoal. O foco está nos comandos e nas reações do metal. A abertura apresenta o material. Os componentes aparecem com sua função. Cada registro associa uma condição do teste ao resultado observado. No final, o corte de energia, a atividade residual e a recomposição autônoma seguem o mesmo padrão. Os comandos de interação se dirigem ao visitante.
 - **Trocado na revisão contra o genérico:** saíram a fonte condensada alta (já usada em dois projetos), a mono "de laboratório", os rótulos com numeração, as partículas de luz e a esfera de metal líquido.
 
 ## Linguagem de movimento
@@ -49,19 +49,18 @@ Nunca se movem: a frase que está sendo lida e os botões.
 |          |feixe|               |
 |          figura                |
 | Vulto é um metal programável.  |
-| Ele se desfaz em lascas e volta|
-| no que for preciso. [Ver agora]|
+| Cada comando define a forma    |
+| que ele deve assumir.          |
+| [Chegar mais perto]            |
 +--------------------------------+
 ```
 2. **A nuvem.** A figura se desfaz e a câmera atravessa a nuvem de lascas. Três frases, uma de cada vez, em cantos diferentes.
 ```
-| HAVIA ALGUÉM                   |
-| AQUI.                          |
-|                        NINGUÉM |
-|                    FOI EMBORA. |
-| CADA LASCA SABE VOLTAR.        |
+| ESTRUTURA MODULAR              |
+|             MILHARES DE LASCAS |
+| MOVIMENTO INDIVIDUAL           |
 ```
-3. **Uma delas.** Uma lasca sai da nuvem e se aproxima girando, até ocupar a tela.
+3. **Lasca isolada.** Uma lasca sai da nuvem e se aproxima girando, até ocupar a tela.
 4. **Dentro da lasca (8,8 telas).** A emenda em Y acende e o triângulo se abre. Tudo cabe nele: a antena deitada em volta dos anéis, um ímã em cada ponta, o núcleo no meio. Cada peça mostra o que faz enquanto o texto diz em uma frase. Peça de um lado, texto do outro.
 ```
 | CASCA   seis tampas viram na dobradiça      |
@@ -70,30 +69,32 @@ Nunca se movem: a frase que está sendo lida e os botões.
 | ANÉIS   os anéis se armam, a câmera entra   |
 | MAPA    o núcleo abre: miniatura da estátua |
 ```
-   A miniatura também é feita de lascas. A câmera entra na vermelha, que é ela mesma, e volta para a nuvem: "Todas têm o mesmo mapa."
-5. **Registro (pinada, seis dias).** O número do dia é projetado em luz na parede do fundo. A mesma matéria: bloco, cadeira, mão, coração que bate, figura velada, porta. Cada dia com câmera e enquadramento próprios. No fim a porta abre e a câmera passa.
+   A miniatura também é feita de lascas. A câmera entra na vermelha, que é ela mesma, e volta para a nuvem. O título “Mapa compartilhado” introduz a coordenação entre as lascas.
+5. **Registro (pinada, seis dias).** O número do dia é projetado em luz na parede do fundo. A mesma matéria: bloco, cadeira, mão, coração que bate, figura velada, porta. No Dia 9, o comando seguinte pede uma cadeira. A peça atinge quatro metros de altura. No Dia 212, o comando para mostrar o rosto da figura leva à abertura de uma passagem. Cada dia com câmera e enquadramento próprios. No fim a porta abre e a câmera passa.
 ```
 |  DIA 40 (luz na parede)        |
 |        mão, 4 m                |
-|       Um técnico encostou nele |
-|       sem luva. O metal copiou |
-|       até a cicatriz.          |
+|       Ao toque de um técnico,  |
+|       o metal reproduziu a mão |
+|       dele, inclusive a        |
+|       cicatriz.                |
 ```
-6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas, à direita; à esquerda, "Lembra alguém?". Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
-7. **A luz (penúltima, 3 telas).** Ainda diante do rosto, "O último a sair apaga a luz." No dia 97 ninguém quis apagar; agora a rolagem apaga. As galerias se desligam de cima para baixo, com um estalo de chave cada, depois o chão vermelho, e o feixe por último. Fica tudo preto. Então o rosto, que foi esculpido de olhos fechados, abre os olhos: primeiro uma fresta, depois inteiros, vermelhos, seguindo o cursor. Dá para ouvir as batidas do dia 41. Sem texto.
+6. **Rosto.** Do outro lado há um poço redondo. Um rosto colossal com cabelo de prismas ocupa a direita. À esquerda, a pergunta “Quem o metal copiava?” introduz a descoberta de traços de todas as pessoas que trabalharam na sala. Segurar desmancha a partir do ponto tocado, soltar refaz devagar. O gesto vale para todas as peças; de longe, a câmera quase não treme.
+7. **A luz (penúltima, 3 telas).** Ainda diante do rosto, o corte de energia testa se o metal, que já se movia sem comandos, também consegue se mover sem o feixe. As galerias se desligam de cima para baixo, com um estalo de chave cada, depois o chão vermelho, e o feixe por último. Fica tudo preto. Então o rosto, que foi esculpido de olhos fechados, abre os olhos: primeiro uma fresta, depois inteiros, vermelhos, seguindo o cursor. Dá para ouvir as batidas do dia 41. Sem texto.
 ```
 |                                |
 |          -o-      -o-          |
 |                         /      |
 |                        /       |
 ```
-8. **A volta (última, 3,9 telas).** Os olhos fecham e o rosto se solta em brasas, que passam por quem está vendo. "Hora de voltar." A câmera vira com elas e atravessa a porta no escuro. O feixe acende no salão, e as mesmas lascas remontam a figura velada no pedestal, dos pés à cabeça. A câmera recua até o quadro exato da abertura: "Ainda tem alguém aqui." responde ao "Havia alguém aqui." do começo. A cada 9 a 15 segundos de luz, ela falha por quatro: primeiro o escuro inteiro, depois os olhos embaixo do véu, que só aparecem aí. "Voltar ao início" recomeça sem corte, porque o último quadro é igual ao primeiro.
+8. **A volta (última, 3,9 telas).** Os olhos fecham e o rosto se solta em brasas, que passam por quem está vendo. Surge o registro "Atividade residual" com a leitura "Movimento detectado mesmo após o desligamento." A câmera acompanha as brasas pela porta no escuro. O feixe acende no salão, e as mesmas lascas remontam a figura velada no pedestal, dos pés à cabeça. A câmera recua até o quadro exato da abertura. O último registro é "Recomposição autônoma", com a leitura "Nenhum comando foi enviado." A cada 9 a 15 segundos de luz, ela falha por quatro: primeiro o escuro inteiro, depois os olhos embaixo do véu, que só aparecem aí. "Voltar ao início" recomeça sem corte, porque o último quadro é igual ao primeiro.
 ```
 |   V  U  L  T  O                |
 |          |feixe|               |
 |          figura                |
-| Ainda tem                      |
-| alguém aqui. [Início] [Imagem] |
+| RECOMPOSIÇÃO AUTÔNOMA          |
+| Nenhum comando foi enviado.    |
+|              [Início] [Imagem] |
 ```
    Este final substituiu dois: escrever uma palavra e escolher a hora do dia (ponte, abrigo e barco). Os dois abriam assunto novo na hora de fechar.
 
